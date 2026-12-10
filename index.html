@@ -72,7 +72,8 @@ h2{font:800 clamp(30px,4vw,48px)/1.05 Unbounded,sans-serif;letter-spacing:-.03em
 .card p{margin:0;color:#ddd6fb}
 .card .stat{display:block;margin-top:14px;font-weight:700;color:var(--cyan)}
 .specs-band{background:var(--deep)}
-.specs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.specs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(28px,5vw,72px);row-gap:36px;align-items:start}
+.specs-head{grid-column:1/-1}.specs-head .sub{max-width:none;margin:0}
 .feat{list-style:none;padding:0;margin:0;display:grid;gap:18px}
 .feat li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
 .feat li i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--violet);color:var(--cyan);font:800 16px Unbounded,sans-serif;font-style:normal}
@@ -319,9 +320,11 @@ p.share-note{font-size:14px;margin:10px 0 0}
 
   <section class="band specs-band" id="specs">
     <div class="wrap specs">
-      <div>
+      <header class="specs-head">
         <h2>On the back of the box</h2>
         <p class="sub">The update keeps going when you close the tab, so you can come back to a bar that has moved a little.</p>
+      </header>
+      <div>
         <ul class="feat">
           <li><i>%</i><div><b>Realistic progress bar physics</b><span>Bursts, stalls and a famous slow stretch at 12%, all on a real clock.</span></div></li>
           <li><i>11</i><div><b>Eleven stages of anticipation</b><span>Connecting, downloading, a surprise pause, verifying, decompressing, installing, and the long 99%.</span></div></li>
