@@ -61,7 +61,7 @@ button{font:inherit;color:inherit}
 .band{position:relative;padding:clamp(48px,7vw,96px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h2{font:800 clamp(30px,4vw,48px)/1.05 Unbounded,sans-serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
-.sub{color:var(--mute);font-size:18px;margin:0 0 36px;max-width:40em}
+.sub{color:var(--mute);font-size:18px;margin:0 0 36px}
 .acts-band{background:var(--violet)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:var(--violet2);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
@@ -73,7 +73,7 @@ h2{font:800 clamp(30px,4vw,48px)/1.05 Unbounded,sans-serif;letter-spacing:-.03em
 .card .stat{display:block;margin-top:14px;font-weight:700;color:var(--cyan)}
 .specs-band{background:var(--deep)}
 .specs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(28px,5vw,72px);row-gap:36px;align-items:start}
-.specs-head{grid-column:1/-1}.specs-head .sub{max-width:none;margin:0}
+.specs-head{grid-column:1/-1}.specs-head .sub{margin:0}
 .feat{list-style:none;padding:0;margin:0;display:grid;gap:18px}
 .feat li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
 .feat li i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--violet);color:var(--cyan);font:800 16px Unbounded,sans-serif;font-style:normal}
@@ -1401,6 +1401,8 @@ function buildScene(canvas) {
     if (mode === 'stare') return 30;
     // behind the phone the room is a still picture: drawing it at a low rate made it stutter
     if (mode === 'phone') return 0;
+    // the play view keeps the cat breathing and the dust drifting, so it stays smooth when idle
+    if (mode === 'play') return 30;
     return t - lastInput < 4000 ? 30 : 12;
   }
   function schedule(ms) { if (ms <= 17) requestAnimationFrame(loop); else setTimeout(() => requestAnimationFrame(loop), ms - 6); }
