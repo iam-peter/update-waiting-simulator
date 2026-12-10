@@ -1277,67 +1277,68 @@ const cup = (got = true) => `<svg class="cup" viewBox="0 0 44 44" aria-hidden="t
   <path d="M14 11h16v6a8 8 0 0 1-16 0z" fill="${got ? '#7fe3ff' : '#8f86b8'}"/><path d="M14 13h-4a4 4 0 0 0 4 6M30 13h4a4 4 0 0 1-4 6" stroke="${got ? '#7fe3ff' : '#8f86b8'}" stroke-width="2" fill="none"/>
   <rect x="20" y="24" width="4" height="6" fill="${got ? '#7fe3ff' : '#8f86b8'}"/><rect x="15" y="30" width="14" height="4" rx="1.5" fill="${got ? '#ff6f61' : '#8f86b8'}"/></svg>`;
 
-// Hands: skin base, shade for the far side and creases, nails lighter with a soft edge.
-const SKIN = '#f2c4a0', SKIN_SH = '#e2a885', SKIN_LINE = '#cf9271', NAIL = '#ffe9de', NAIL_LINE = '#dea284';
-// A fingertip seen past an object's edge; the nail shows as a half-disc at the tip. dir 1 = tip on the right.
-// A finger wrapped round an object's edge: the base (shaded, where it curls round) at xb,
-// the tip lying on the front at xt, with the nail on top facing the viewer and a knuckle crease.
-const FINGER_GRAD = `<linearGradient id="fgR" x1="0" x2="1"><stop offset="0" stop-color="${SKIN_SH}"/><stop offset=".45" stop-color="${SKIN}"/></linearGradient>`
-  + `<linearGradient id="fgL" x1="1" x2="0"><stop offset="0" stop-color="${SKIN_SH}"/><stop offset=".45" stop-color="${SKIN}"/></linearGradient>`;
-const finger = (xb, xt, y, h) => {
-  const dir = Math.sign(xt - xb), x0 = Math.min(xb, xt), w = Math.abs(xt - xb);
-  const nw = h * .62, nh = h * .58, nx = dir > 0 ? xt - nw - h * .14 : xt + h * .14, ny = y + (h - nh) / 2, cx = xt - dir * (nw + h * .62);
-  return `<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="url(#${dir > 0 ? 'fgR' : 'fgL'})" stroke="${SKIN_LINE}" stroke-width="1.5"/>`
-    + `<rect x="${nx}" y="${ny}" width="${nw}" height="${nh}" rx="${nh * .45}" fill="${NAIL}" stroke="${NAIL_LINE}" stroke-width="1.2"/>`
-    + `<rect x="${nx + nw * .2}" y="${ny + nh * .2}" width="${nw * .45}" height="${nh * .18}" rx="${nh * .09}" fill="#fff" opacity=".7"/>`
-    + `<path d="M${cx} ${y + h * .28}q${-dir * 3} ${h * .22} 0 ${h * .44}" stroke="${SKIN_LINE}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
-};
-// A thumb as a capsule from base to tip, with its nail on top near the tip and a knuckle crease.
-const thumb = (x1, y1, x2, y2, w) => {
-  const a = Math.atan2(y2 - y1, x2 - x1), deg = a * 180 / Math.PI, c = Math.cos(a), s = Math.sin(a);
-  const nx = x2 - c * 2, ny = y2 - s * 2, kx = x1 + (x2 - x1) * .45, ky = y1 + (y2 - y1) * .45, px = -s * w * .38, py = c * w * .38;
-  return `<path d="M${x1} ${y1 + 2}L${x2} ${y2 + 2}" stroke="${SKIN_LINE}" stroke-width="${w + 3}" stroke-linecap="round"/>`
-    + `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round"/>`
-    + `<path d="M${x1 + px * .2} ${y1 + py * .2}L${x2 - c * 4} ${y2 - s * 4}" stroke="#fbd9bf" stroke-width="${w * .28}" stroke-linecap="round" opacity=".7" transform="translate(${-px * .55} ${-py * .55})"/>`
-    + `<path d="M${kx + px} ${ky + py}Q${kx + c * 5} ${ky + s * 5} ${kx - px} ${ky - py}" stroke="${SKIN_LINE}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
-    + `<ellipse cx="${nx}" cy="${ny}" rx="${w * .42}" ry="${w * .3}" transform="rotate(${deg} ${nx} ${ny})" fill="${NAIL}" stroke="${NAIL_LINE}" stroke-width="1.2"/>`
-    + `<ellipse cx="${nx - c * w * .2}" cy="${ny - s * w * .2}" rx="${w * .12}" ry="${w * .18}" transform="rotate(${deg} ${nx - c * w * .2} ${ny - s * w * .2})" fill="#fff" opacity=".55"/>`;
-};
-const CARD_ART = {
-  drink: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>
+// ---- hands for the activity cards ----
+// One palette for every hand: skin, the shade where a finger bends away, outline, nail.
+const SKIN = '#f3c6a2', SKIN_SH = '#dda07c', SKIN_LINE = '#c4866a', NAIL = '#fde6dc', NAIL_LINE = '#d69a80';
+const HAND_DEFS = `<linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="${SKIN_SH}"/><stop offset=".55" stop-color="${SKIN}"/></linearGradient>`;
+// A finger or thumb lying over the front of an object: from its base (x1,y1), where it bends round
+// the edge and is shaded, to its tip (x2,y2). It tapers from wb to wt; the nail sits on top near the
+// tip and faces the viewer, with a joint crease behind it.
+function digit(x1, y1, x2, y2, wb, wt) {
+  const L = Math.hypot(x2 - x1, y2 - y1), deg = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+  const b = wb / 2, t = wt / 2, flip = Math.abs(deg) > 90 ? ' scale(1 -1)' : '';
+  const nl = wt * .62, nh = wt * .6, nx = L - wt * .14 - nl, cx = nx - wt * .5;
+  return `<g transform="translate(${x1} ${y1}) rotate(${deg})${flip}">`
+    + `<path d="M${b} ${-b}L${L - t} ${-t}A${t} ${t} 0 0 1 ${L - t} ${t}L${b} ${b}A${b} ${b} 0 0 1 ${b} ${-b}Z" fill="url(#fg)" stroke="${SKIN_LINE}" stroke-width="1.6"/>`
+    + `<rect x="${nx}" y="${-nh / 2}" width="${nl}" height="${nh}" rx="${nh * .42}" fill="${NAIL}" stroke="${NAIL_LINE}" stroke-width="1.2"/>`
+    + `<rect x="${nx + nl * .22}" y="${-nh * .3}" width="${nl * .5}" height="${nh * .17}" rx="${nh * .085}" fill="#fff" opacity=".75"/>`
+    + `<path d="M${cx} ${-wt * .3}q-2.6 ${wt * .3} 0 ${wt * .6}" stroke="${SKIN_LINE}" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>`
+    + `</g>`;
+}
+const cuff = d => `<path d="${d}" fill="#2b1a63"/>`;
+
+function canArt() {
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>${HAND_DEFS}
     <linearGradient id="dkCan" x1="0" x2="1"><stop offset="0" stop-color="#2a63d6"/><stop offset=".3" stop-color="#62bcff"/><stop offset=".6" stop-color="#3a8af2"/><stop offset="1" stop-color="#1c4fb8"/></linearGradient>
-    <linearGradient id="dkMetal" x1="0" x2="1"><stop offset="0" stop-color="#a9b1c6"/><stop offset=".35" stop-color="#f4f6fb"/><stop offset="1" stop-color="#959db4"/></linearGradient>${FINGER_GRAD}</defs>
+    <linearGradient id="dkMetal" x1="0" x2="1"><stop offset="0" stop-color="#a9b1c6"/><stop offset=".35" stop-color="#f4f6fb"/><stop offset="1" stop-color="#959db4"/></linearGradient></defs>
     <rect width="400" height="300" fill="#5b3fd0"/><circle cx="340" cy="30" r="120" fill="#6649dc"/><circle cx="40" cy="290" r="100" fill="#5134c2"/>
     <g transform="rotate(-10 205 170)">
     ${Array.from({ length: 14 }, (_, i) => `<circle cx="${188 + (i * 23) % 50}" cy="${58 - (i * 17) % 56}" r="${2 + i % 4}" fill="#d8f6ff" opacity="${.4 + (i % 3) * .2}"/>`).join('')}
-    <path d="M160 300C148 252 148 204 166 170L255 112C284 116 292 214 280 258C272 280 262 292 258 300Z" fill="${SKIN_SH}" stroke="${SKIN_LINE}" stroke-width="1.5"/>
+    <path d="M182 300C170 272 150 252 149 224C148 198 156 180 168 170L258 120C272 126 276 160 273 198C271 236 264 270 258 300Z" fill="${SKIN_SH}" stroke="${SKIN_LINE}" stroke-width="1.6"/>
     <rect x="165" y="76" width="90" height="196" rx="14" fill="url(#dkCan)"/>
-    <path d="M165 182q22.5-16 45 0t45 0v22q-22.5-16-45 0t-45 0z" fill="#fff"/>
-    <text x="210" y="109" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="26" fill="#fff">fizz</text>
-    <rect x="176" y="90" width="8" height="168" rx="4" fill="#fff" opacity=".3"/>
+    <path d="M165 226q22.5-14 45 0t45 0v18q-22.5-14-45 0t-45 0z" fill="#fff"/>
+    <text x="210" y="112" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="27" fill="#fff">fizz</text>
+    <rect x="174" y="90" width="7" height="168" rx="3.5" fill="#fff" opacity=".3"/>
     <rect x="168" y="66" width="84" height="16" rx="7" fill="url(#dkMetal)"/><rect x="198" y="62" width="24" height="6" rx="3" fill="#cfd5e3"/>
     <rect x="170" y="266" width="80" height="10" rx="5" fill="url(#dkMetal)"/>
-    ${[[118, 26, 222], [143, 28, 211], [170, 27, 215], [196, 23, 228]].map(([y, h, tip]) => finger(277, tip, y, h)).join('')}
-    ${thumb(150, 234, 194, 192, 26)}
-    <path d="M136 300L150 264Q206 244 270 262L284 300Z" fill="#2b1a63"/><path d="M150 264Q206 244 270 262" stroke="#3f2d91" stroke-width="9" fill="none" stroke-linecap="round"/>
-    </g></svg>`,
-  phone: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>
-    <linearGradient id="phBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa6f0"/><stop offset="1" stop-color="#2275c6"/></linearGradient>${FINGER_GRAD}</defs>
+    ${[[134, 25, 22, 226], [158, 26, 23, 218], [182, 24, 21, 224], [204, 20, 18, 236]].reverse().map(([y, wb, wt, tip]) => digit(270, y, tip, y + 2, wb, wt)).join('')}
+    ${digit(158, 226, 200, 186, 28, 24)}
+    ${cuff('M170 300L176 284Q216 272 262 282L266 300Z')}
+    </g></svg>`;
+}
+
+function phoneArt(dog) {
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>${HAND_DEFS}
+    <linearGradient id="phBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa6f0"/><stop offset="1" stop-color="#2275c6"/></linearGradient></defs>
     <rect width="400" height="300" fill="url(#phBg)"/><circle cx="70" cy="50" r="100" fill="#fff" opacity=".08"/><circle cx="350" cy="270" r="130" fill="#fff" opacity=".08"/>
     <g transform="rotate(8 200 170)">
-    <path d="M96 300C98 240 108 178 138 150H262C292 190 316 240 318 300Z" fill="${SKIN_SH}" stroke="${SKIN_LINE}" stroke-width="1.5"/>
+    <path d="M118 320C112 270 114 212 126 172L262 222C282 232 294 262 298 320Z" fill="${SKIN_SH}" stroke="${SKIN_LINE}" stroke-width="1.6"/>
     <rect x="138" y="18" width="124" height="310" rx="24" fill="#14121f"/><rect x="140" y="20" width="120" height="306" rx="22" fill="none" stroke="#3a3550" stroke-width="2"/>
     <rect x="148" y="38" width="104" height="282" rx="14" fill="#fbf9ff"/><rect x="186" y="26" width="28" height="6" rx="3" fill="#2a2640"/>
     <circle cx="160" cy="52" r="6" fill="#ff9ec7"/><rect x="171" y="48" width="44" height="7" rx="3.5" fill="#1a1530"/>
-    <svg x="150" y="64" width="100" height="100" viewBox="0 0 300 300">${dogSVG(11, 0).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>
+    ${dog}
     <rect x="156" y="176" width="56" height="7" rx="3.5" fill="#1a1530"/><rect x="156" y="188" width="44" height="6" rx="3" fill="#c9c2ea"/>
     <rect x="156" y="230" width="88" height="56" rx="8" fill="#ffe4d6"/><rect x="156" y="294" width="70" height="7" rx="3.5" fill="#1a1530"/>
-    <circle cx="232" cy="190" r="15" fill="none" stroke="#ff6f61" stroke-width="2" opacity=".45"/>
-    <path d="M232 198s-10-6-10-12.5 7-8.5 10-2.5c3-6 10-4 10 2.5S232 198 232 198z" fill="#ff6f61"/>
-    ${[[148, 26, 154], [174, 27, 157], [200, 26, 155], [225, 22, 151]].map(([y, h, tip]) => finger(104, tip, y, h)).join('')}
-    ${thumb(296, 270, 238, 204, 30)}
-    <path d="M276 300L290 268Q320 250 354 262L352 300Z" fill="#2b1a63"/><path d="M290 268Q320 250 354 262" stroke="#3f2d91" stroke-width="9" fill="none" stroke-linecap="round"/>
-    </g></svg>`,
+    <circle cx="230" cy="188" r="15" fill="none" stroke="#ff6f61" stroke-width="2" opacity=".45"/>
+    <path d="M230 196s-10-6-10-12.5 7-8.5 10-2.5c3-6 10-4 10 2.5S230 196 230 196z" fill="#ff6f61"/>
+    ${[[160, 24, 21, 162], [184, 25, 22, 164], [208, 24, 21, 162], [230, 20, 18, 157]].reverse().map(([y, wb, wt, tip]) => digit(120, y, tip, y - 2, wb, wt)).join('')}
+    ${digit(278, 262, 236, 199, 30, 26)}
+    </g></svg>`;
+}
+
+const CARD_ART = {
+  drink: canArt(),
+  phone: phoneArt(`<svg x="150" y="64" width="100" height="100" viewBox="0 0 300 300">${dogSVG(11, 0).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>`),
   stare: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>
     <radialGradient id="stBg" cx=".5" cy=".46" r=".72"><stop offset="0" stop-color="#3b2a86"/><stop offset=".55" stop-color="#1a1040"/><stop offset="1" stop-color="#0b061c"/></radialGradient>
     <radialGradient id="stFace" cx=".38" cy=".34" r=".85"><stop offset="0" stop-color="#f8d6bb"/><stop offset="1" stop-color="#e3a984"/></radialGradient></defs>
