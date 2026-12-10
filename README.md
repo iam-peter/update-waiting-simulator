@@ -19,6 +19,12 @@ April 2025. Its fake game box, *UPDATE: Waiting Simulator*, gave this
 game its name and its three activities: drink a sparkling water, scroll
 on your phone, stare into oblivion.
 
+The hands on the activity cards are from Microsoft's
+[Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT), and
+the cat in the room is the low-poly
+[Cat](https://poly.pizza/m/qKICY6xla2) by
+[Quaternius](https://quaternius.com/) (CC0), embedded in the page.
+
 ## Running it
 
 It is one self-contained `index.html`. Open it straight from disk or
