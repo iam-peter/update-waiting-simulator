@@ -133,6 +133,64 @@ footer.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;j
 .act .s{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .act kbd{font:600 11px Manrope,sans-serif;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--mute)}
 .next{display:none}
+.acts{grid-template-columns:repeat(4,minmax(0,1fr));width:min(900px,100%)}
+.act{grid-template-columns:42px minmax(0,1fr)}
+.act svg{width:42px;height:42px}
+.ph-tabs{display:flex;gap:6px;padding:8px 14px;border-bottom:1px solid #ebe6f7}
+.ph-tabs button{flex:1;min-height:38px;border-radius:999px;border:1px solid #ddd6f3;background:#fff;color:#4b4370;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ph-tabs button[aria-selected=true]{background:#1a1530;color:#fff;border-color:#1a1530}
+.ph-tabs i{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#ff6f61;color:#fff;font-size:12px;display:inline-grid;place-items:center}
+.ph-tabs i[hidden]{display:none}
+.feed[hidden]{display:none}
+.squad{flex:1;display:flex;flex-direction:column;min-height:0}
+.squad[hidden]{display:none}
+.sq-friends{display:grid;gap:8px;padding:10px 14px;border-bottom:1px solid #ebe6f7}
+.sq-f{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:3px 10px;align-items:center;font-size:13px}
+.sq-f .av,.toast .av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:hsl(var(--h) 70% 62%);color:#fff;font-style:normal;font-weight:800;font-size:14px}
+.sq-f .av{grid-row:span 2}
+.toast .av{width:40px;height:40px;font-size:17px}
+.sq-f b{font-size:14px}
+.sq-f em{font-style:normal;font-weight:700;color:#4b4370;font-variant-numeric:tabular-nums}
+.sq-f .bar{grid-column:2/4;height:6px;border-radius:3px;background:#ebe6f7;overflow:hidden}
+.sq-f .bar i{display:block;height:100%;background:#7b6cff;border-radius:3px}
+.sq-f.done .bar i{background:#3ecf8e}
+.sq-log{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+.sq-empty{color:#8a83a8;font-size:14px;margin:auto}
+.msg{max-width:82%;padding:7px 11px;border-radius:16px;background:#efeaff;font-size:14px;line-height:1.35;align-self:flex-start}
+.msg small{display:block;font-size:11px;font-weight:700;color:#7a6fb0}
+.msg.you{align-self:flex-end;background:#1a1530;color:#fff}
+.sq-reply{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid #ebe6f7}
+.sq-reply button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #ddd6f3;background:#fff;color:#1a1530;font-weight:600;font-size:13px;cursor:pointer}
+.sq-reply button:disabled{opacity:.5;cursor:default}
+.drawer.left{left:0;right:auto;border-left:0;border-right:1px solid var(--line);transform:translateX(-100%)}
+.drawer.left.open{transform:none}
+.room-list{display:grid;gap:10px}
+.room-list[hidden]{display:none}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(244,240,255,.05);border:1px solid var(--line)}
+.rrow[hidden]{display:none}
+.rrow b{display:block}
+.rrow span{display:block;font-size:13px;color:var(--mute)}
+.rrow .btn{min-height:44px;padding:0 18px}
+.rrow .btn:disabled{opacity:.45;cursor:default}
+.rrow.hot{border-color:rgba(127,227,255,.55);background:rgba(127,227,255,.07)}
+.reader[hidden]{display:none}
+.reader h4{font:800 18px Unbounded,sans-serif;margin:16px 0 12px}
+.reader ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.reader .page{padding:20px;border-radius:12px;background:#f4ecd8;color:#2b2418;font:18px/1.5 Georgia,serif}
+.reader small{display:block;color:var(--mute);margin-top:14px;font-size:14px}
+.prompt{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:18px 20px;border-radius:16px;background:#1a1238;border:1px solid rgba(127,227,255,.5);box-shadow:0 20px 60px rgba(0,0,0,.5);z-index:5;animation:pop .3s}
+.prompt[hidden]{display:none}
+#play:has(.prompt:not([hidden])) .toasts{top:250px}
+.prompt b{display:block;font:800 18px Unbounded,sans-serif}
+.prompt p{margin:6px 0 14px;color:var(--mute)}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px}
+.pbtns .btn.primary{font-size:16px;min-height:48px;padding:0 22px}
+@keyframes pop{from{opacity:0;margin-top:-10px}to{opacity:1;margin-top:0}}
+.blackout{position:absolute;inset:0;z-index:8;background:#000;display:grid;place-items:center;color:#8f9bc8;font-weight:600;text-align:center}
+.blackout[hidden]{display:none}
+.blackout i{display:block;width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid #2a2f55;border-top-color:#7fe3ff;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.away-list{margin:0 0 8px;padding-left:20px;display:grid;gap:8px;color:var(--ink)}
 .done .next{display:inline-flex}
 .done .acts{display:none}
 .phone{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;padding:70px 12px 16px;background:rgba(12,7,32,.35);transition:opacity .35s}
@@ -220,6 +278,7 @@ p.share-note{font-size:14px;margin:10px 0 0}
   .act svg{grid-row:auto;width:40px;height:40px}
   .act .t{font-size:13px}.act kbd{display:none}
   .act .s{font-size:12px;max-width:100%}
+  .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prog-top span:first-child{font-size:14px}
   .pbtn{padding:0 12px;font-size:14px}
   .spec th{width:46%}
@@ -243,7 +302,7 @@ p.share-note{font-size:14px;margin:10px 0 0}
     <div class="hero-in">
       <div>
         <h1 class="logo">UPDATE<span>Waiting Simulator</span></h1>
-        <p class="lede">You sat down to play. The game wants 98.6 GB first. Settle in for 40 real hours of downloading, verifying and installing, with three carefully designed ways to pass the time.</p>
+        <p class="lede">You sat down to play. The game wants 98.6 GB first. Settle in for 40 real hours of downloading, verifying and installing, with three carefully designed ways to pass the time and a room full of distractions.</p>
         <div class="cta"><a class="btn primary" href="#play" data-start id="startBtn">Start waiting</a><span class="meta" id="startMeta">40 hours · 1 player · offline progress</span></div>
       </div>
       <div class="badge"><b>W</b><span><strong>Rated W</strong>for Waiting. Mild boredom, carbonation.</span></div>
@@ -266,8 +325,9 @@ p.share-note{font-size:14px;margin:10px 0 0}
         <ul class="feat">
           <li><i>%</i><div><b>Realistic progress bar physics</b><span>Bursts, stalls and a famous slow stretch at 12%, all on a real clock.</span></div></li>
           <li><i>11</i><div><b>Eleven stages of anticipation</b><span>Connecting, downloading, a surprise pause, verifying, decompressing, installing, and the long 99%.</span></div></li>
-          <li><i>3D</i><div><b>A room to wait in</b><span>The window follows your local time of day, and the wall clock is right.</span></div></li>
-          <li><i>17</i><div><b>Seventeen trophies, and some secrets</b><span>Including one for the first sip and one for clicking the bar until it gives up on you. A few more stay unreadable until you have waited long enough.</span></div></li>
+          <li><i>3D</i><div><b>A room to wait in</b><span>The window follows your local time, sunrise and all, and the wall clock is right. A cat drops by. The doorbell rings at the worst moment.</span></div></li>
+          <li><i>!</i><div><b>Things go wrong, on purpose</b><span>Corrupted files, a restart that keeps asking, and a router you can gamble on. Your squad texts the whole time.</span></div></li>
+          <li><i>34</i><div><b>Thirty-four trophies, and some secrets</b><span>Including one for the first sip and one for clicking the bar until it gives up on you. A few more stay unreadable until you have waited long enough.</span></div></li>
         </ul>
       </div>
       <table class="spec">
@@ -276,8 +336,8 @@ p.share-note{font-size:14px;margin:10px 0 0}
         <tr><th>Download size</th><td>98.6 GB</td></tr>
         <tr><th>Saving</th><td>Automatic, in this browser</td></tr>
         <tr><th>Runs while closed</th><td>Yes, it is an update</td></tr>
-        <tr><th>Controls</th><td>Mouse, touch, keys 1 2 3 and Esc</td></tr>
-        <tr><th>Sound</th><td>Fizz, sips, a low drone</td></tr>
+        <tr><th>Controls</th><td>Mouse, touch, keys 1 to 4 and Esc</td></tr>
+        <tr><th>Sound</th><td>Fizz, sips, a low drone, a doorbell, purring</td></tr>
         <tr><th>Rating</th><td>W for Waiting</td></tr>
       </table>
     </div>
@@ -307,7 +367,7 @@ p.share-note{font-size:14px;margin:10px 0 0}
     <a class="pbtn" href="#">Title screen</a>
     <span class="sp"></span>
     <button class="pbtn" id="muteBtn" type="button">Sound on</button>
-    <button class="pbtn" id="trophyBtn" type="button">Trophies <b id="trophyCount">0/17</b></button>
+    <button class="pbtn" id="trophyBtn" type="button">Trophies <b id="trophyCount">0/40</b></button>
   </div>
   <div class="toasts" id="toasts" aria-live="polite"></div>
   <div class="dock" id="dock">
@@ -321,13 +381,16 @@ p.share-note{font-size:14px;margin:10px 0 0}
       <button class="act" data-act="drink" type="button"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="16" y="8" width="20" height="38" rx="5" fill="#4fb8ff"/><rect x="16" y="8" width="20" height="5" rx="2" fill="#d8dce8"/><path d="M16 30q5-4 10 0t10 0v5q-5-4-10 0t-10 0z" fill="#fff"/><circle cx="22" cy="20" r="2" fill="#fff" opacity=".7"/><circle cx="29" cy="24" r="1.5" fill="#fff" opacity=".7"/></svg><span class="t">Drink a sparkling water<kbd>1</kbd></span><span class="s" id="sDrink">Fresh can</span></button>
       <button class="act" data-act="phone" type="button"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="14" y="4" width="24" height="44" rx="5" fill="#1a1530" stroke="#b9b0de" stroke-width="2"/><rect x="17" y="10" width="18" height="18" rx="2" fill="#ffd9c9"/><circle cx="26" cy="20" r="6" fill="#c98a4b"/><path d="M19 16q7-10 14 0z" fill="#ff6f61"/><path d="M26 41s-5-3-5-6 3-4 5-1c2-3 5-2 5 1s-5 6-5 6z" fill="#ff6f61"/></svg><span class="t">Scroll on your phone<kbd>2</kbd></span><span class="s" id="sPhone">0 posts seen</span></button>
       <button class="act" data-act="stare" type="button"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="#1a1036"/><circle cx="26" cy="26" r="15" fill="none" stroke="#5b3fd0" stroke-width="3"/><circle cx="26" cy="26" r="8" fill="none" stroke="#7b6cff" stroke-width="3"/><circle cx="26" cy="26" r="3" fill="#7fe3ff"/></svg><span class="t">Stare into oblivion<kbd>3</kbd></span><span class="s" id="sStare">Not yet</span></button>
+      <button class="act" data-act="room" type="button"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 31c0-11-8-16-13-16 0 9 5 15 13 16zm0 0c0-13 7-19 14-19 0 11-6 18-14 19z" fill="#3ecf8e"/><path d="M26 31V22" stroke="#2a9e6a" stroke-width="2"/><path d="M15 31h22l-3 15H18z" fill="#ff6f61"/><rect x="14" y="29" width="24" height="5" rx="2" fill="#ff8a7e"/></svg><span class="t">Look around the room<kbd>4</kbd></span><span class="s" id="sRoom">Router, plant, manual</span></button>
     </div>
   </div>
   <div class="phone" id="phone" hidden>
     <div class="ph"><div class="ph-in">
       <div class="ph-status"><span id="phTime">9:41</span><span class="batt" id="batt"><span id="battPct">100%</span><i></i></span></div>
-      <div class="ph-head"><b>feed</b><span id="phCount">For you</span></div>
+      <div class="ph-head"><b id="phTitle">feed</b><span id="phCount">For you</span></div>
+      <div class="ph-tabs" role="tablist"><button type="button" role="tab" id="tabFeed" aria-selected="true">Feed</button><button type="button" role="tab" id="tabSquad" aria-selected="false">Squad <i id="squadBadge" hidden></i></button></div>
       <div class="feed" id="feed"></div>
+      <div class="squad" id="squad" hidden><div class="sq-friends" id="sqFriends"></div><div class="sq-log" id="sqLog" aria-live="polite"></div><div class="sq-reply" id="sqReply"></div></div>
     </div></div>
     <button class="btn" id="phoneDown" type="button">Put the phone down</button>
   </div>
@@ -336,6 +399,20 @@ p.share-note{font-size:14px;margin:10px 0 0}
     <p class="thought" id="thought"></p>
     <div class="ctl"><button class="btn" id="blinkBtn" type="button">Blink and come back</button><p id="stareBest">Best unbroken stare: 0:00</p></div>
   </div>
+  <aside class="drawer left" id="room" aria-label="Around the room">
+    <header><h3>Around the room</h3><button class="pbtn" id="roomClose" type="button">Close</button></header>
+    <div class="room-list" id="roomList">
+      <div class="rrow hot" id="rCat" hidden><div><b>Pet the cat</b><span id="rCatS"></span></div><button class="btn" id="bCat" type="button">Pet</button></div>
+      <div class="rrow"><div><b>Restart the router</b><span id="rRouterS"></span></div><button class="btn" id="bRouter" type="button">Restart</button></div>
+      <div class="rrow"><div><b>Read the manual</b><span id="rManualS"></span></div><button class="btn" id="bManual" type="button">Read</button></div>
+      <div class="rrow" id="rPlant"><div><b>Water the plant</b><span id="rPlantS"></span></div><button class="btn" id="bPlant" type="button">Water</button></div>
+      <div class="rrow" id="rCables"><div><b>Tidy the cables</b><span id="rCablesS"></span></div><button class="btn" id="bCables" type="button">Tidy</button></div>
+      <div class="rrow"><div><b>Read the patch notes</b><span id="rNotesS"></span></div><button class="btn" id="bNotes" type="button">Read</button></div>
+    </div>
+    <div class="reader" id="reader" hidden><button class="pbtn" id="readerBack" type="button">Back</button><h4 id="readerTitle"></h4><div id="readerBody"></div></div>
+  </aside>
+  <div class="prompt" id="prompt" hidden role="alertdialog" aria-labelledby="promptTitle" aria-describedby="promptText"><b id="promptTitle"></b><p id="promptText"></p><div class="pbtns" id="promptBtns"></div></div>
+  <div class="blackout" id="blackout" hidden><div><i></i><p id="blackoutText">Restarting</p></div></div>
   <aside class="drawer" id="drawer" aria-label="Trophies and stats">
     <header><h3>Trophies</h3><span><button class="pbtn" id="shareDrawer" type="button">Share</button> <button class="pbtn" id="drawerClose" type="button">Close</button></span></header>
     <div class="stats" id="stats"></div>
@@ -350,6 +427,14 @@ p.share-note{font-size:14px;margin:10px 0 0}
     <div class="stats" id="cabStats"></div>
     <ul class="tgrid" id="cabGrid"></ul>
     <div class="cta"><a class="btn primary" href="#play" id="cabPlay">Start your own wait</a><a class="btn" href="#">Title screen</a></div>
+  </div>
+</div>
+
+<div class="modal" id="awayDlg" hidden role="dialog" aria-modal="true" aria-labelledby="awayTitle">
+  <div class="modal-in">
+    <h3 id="awayTitle">While you were away</h3>
+    <ul class="away-list" id="awayList"></ul>
+    <div class="share-row"><button class="btn primary" id="awayOk" type="button">Back to waiting</button></div>
   </div>
 </div>
 
@@ -490,6 +575,26 @@ const SECRETS = [
   ['forever', 'The update is the game', 'Finish ten updates.'],
 ].map(([id, name, how]) => ({ id, name, how, secret: true }));
 TROPHIES.push(...SECRETS);
+// Added later. New trophies only ever go at the end: cabinet links encode trophies by position.
+TROPHIES.push(...[
+  ['squad', 'Squad up', 'Open the squad chat.'],
+  ['fivemin', 'Five more minutes', 'Tell the squad "five more minutes" five times.'],
+  ['later', 'Remind me tomorrow', 'Put off a restart.'],
+  ['corrupt', '2,341 corrupted files', 'Have the verify step find a problem.'],
+  ['router', 'Off and on again', 'Restart the router.'],
+  ['routerwin', 'Placebo', 'Get a faster download out of a router restart.'],
+  ['pyramid', 'Can-struction', 'Stack a ten-can pyramid.'],
+  ['topple', 'Structural failure', 'Watch the can pyramid fall.'],
+  ['dawn', 'Up all night', 'Be waiting when the sun comes up.'],
+  ['notes', 'Nobody reads these', 'Read the patch notes.'],
+  ['manual', 'Read the manual', 'Read all 40 pages, one an hour.'],
+  ['plant', 'Green thumb', 'Water the plant five times when it needs it.'],
+  ['cables', 'Cable management', 'Tidy the cables.'],
+  ['cat', 'A visitor', 'Have the cat come by.'],
+  ['pet', 'Purr machine', 'Pet the cat ten times.'],
+  ['door', 'Signed for it', 'Answer the door.'],
+  ['missed', 'Sorry we missed you', 'Miss a delivery.'],
+].map(([id, name, how]) => ({ id, name, how })));
 
 // ===== phone feed =====
 // The phone's endless feed: every post is generated and drawn as SVG.
@@ -700,6 +805,15 @@ const sfx = {
   chime() { tone(784, 0, .9, .09); tone(1175, .12, 1.1, .08); tone(1568, .24, 1.3, .06); },
   click() { tone(520, 0, .05, .05, 'triangle'); },
   blink() { burst({ dur: .25, type: 'lowpass', f: 600, vol: .2 }); },
+  buzz() { for (let i = 0; i < 2; i++) tone(150, i * .2, .13, .07, 'square'); },
+  doorbell() { tone(659, 0, 1.3, .12); tone(523, .5, 1.8, .12); },
+  purr() { for (let i = 0; i < 18; i++) burst({ t: i * .065, dur: .06, type: 'lowpass', f: 150, vol: .35, attack: .02 }); },
+  meow() { tone(720, 0, .18, .05, 'triangle'); tone(930, .12, .22, .05, 'triangle'); tone(620, .3, .35, .04, 'triangle'); },
+  router() { burst({ dur: .04, type: 'highpass', f: 3000, vol: .3 }); tone(1200, .7, .07, .04, 'square'); tone(1200, .9, .07, .04, 'square'); },
+  water() { for (let i = 0; i < 10; i++) burst({ t: i * .09 + Math.random() * .04, dur: .12, f: 500 + Math.random() * 700, q: 6, vol: .18, attack: .02 }); },
+  page() { burst({ dur: .25, type: 'highpass', f: 2500, vol: .12, attack: .05 }); },
+  error() { tone(392, 0, .25, .08, 'triangle'); tone(262, .22, .45, .08, 'triangle'); },
+  topple() { for (let i = 0; i < 16; i++) burst({ t: Math.random() * .9, dur: .07, type: 'bandpass', f: 2500 + Math.random() * 2500, q: 3, vol: .3 }); },
 };
 
 // ===== 3D room =====
@@ -861,13 +975,23 @@ function buildScene(canvas) {
     return g;
   }
   const can = makeCan(); can.position.copy(CAN_REST); can.rotation.y = -.6; scene.add(can);
-  const empties = [];
-  function addEmpty(i, animate) {
-    const e = makeCan(); const col = i % 5, row = Math.floor(i / 5) % 3;
-    e.position.set(.84 - col * .075, DESK_Y + .05, -.9 + row * .075);
-    e.scale.set(1.05, .82, 1.05); e.rotation.set((R() - .5) * .12, R() * 6, (R() - .5) * .12);
+  // Empties stack into a pyramid of ten at the back of the desk. The eleventh brings it down.
+  const PYR = []; for (let r = 0; r < 4; r++) for (let i = 0; i < 4 - r; i++) PYR.push([(i - (3 - r) / 2) * .07, r]);
+  const pyramid = [], falling = [], fallen = [];
+  const slot = k => V3(.7 + PYR[k][0], DESK_Y + .056 + PYR[k][1] * .112, -.86);
+  function addEmpty(animate) {
+    const e = makeCan(); e.scale.set(1.02, .9, 1.02); e.rotation.y = R() * 6;
+    e.position.copy(slot(pyramid.length)); e.userData.y0 = e.position.y;
     if (animate) { e.userData.drop = 0; e.position.y += .3; }
-    scene.add(e); empties.push(e);
+    scene.add(e); pyramid.push(e);
+  }
+  function topple() {
+    for (const e of fallen.splice(0)) scene.remove(e);
+    for (const e of pyramid.splice(0)) {
+      delete e.userData.drop;
+      Object.assign(e.userData, { v: V3((R() - .25) * .9, .3 + R() * .6, .25 + R() * .9), w: V3((R() - .5) * 10, (R() - .5) * 6, (R() - .5) * 10), life: 2.4, low: false });
+      falling.push(e);
+    }
   }
 
   // ---------- phone ----------
@@ -908,16 +1032,19 @@ function buildScene(canvas) {
   // ---------- window ----------
   const win = new THREE.Group(); win.position.set(1.45, 1.6, -.99); scene.add(win);
   const skyMat = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uDay: { value: 0 }, uRain: { value: 0 } },
+    uniforms: { uTime: { value: 0 }, uDay: { value: 0 }, uRain: { value: 0 }, uDusk: { value: 0 }, uSun: { value: new THREE.Vector2(.5, .6) } },
     vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `uniform float uTime,uDay,uRain;varying vec2 vUv;
+    fragmentShader: `uniform float uTime,uDay,uRain,uDusk;uniform vec2 uSun;varying vec2 vUv;
       float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       void main(){vec2 uv=vUv;
         vec3 sky=mix(mix(vec3(.2,.08,.34),vec3(.02,.02,.1),uv.y),mix(vec3(.95,.72,.78),vec3(.3,.5,.9),uv.y),uDay);
         vec2 sg=floor(uv*vec2(50.,60.));float st=step(.982,h(sg))*(.55+.45*sin(uTime*1.7+h(sg+3.)*40.));
-        sky+=st*(1.-uDay)*step(.4,uv.y)*vec3(1.);
+        sky+=st*(1.-uDay)*(1.-uDusk)*step(.4,uv.y)*vec3(1.);
         float md=length((uv-vec2(.7,.8))*vec2(1.,1.25));
-        sky+=(1.-uDay)*(smoothstep(.075,.068,md)*vec3(1.,.95,.85)*1.4+.18*exp(-md*7.)*vec3(.55,.55,1.));
+        sky+=(1.-uDay)*(1.-uDusk*.85)*(smoothstep(.075,.068,md)*vec3(1.,.95,.85)*1.4+.18*exp(-md*7.)*vec3(.55,.55,1.));
+        sky=mix(sky,mix(vec3(1.,.42,.24),vec3(.96,.7,.56),uv.y),uDusk*(1.-uv.y*.6)*.9);
+        float sd=length((uv-uSun)*vec2(1.,1.25));
+        sky+=max(uDay,uDusk*.6)*(smoothstep(.062,.054,sd)*vec3(1.,.92,.72)*1.6+.3*exp(-sd*6.)*vec3(1.,.75,.45));
         float xf=uv.x*22.;float idf=floor(xf);float bf=.2+.22*h(vec2(idf,3.));
         if(uv.y<bf)sky=mix(vec3(.12,.07,.25),vec3(.55,.6,.8),uDay);
         float x=uv.x*9.;float id=floor(x);float bh=.1+.27*h(vec2(id,1.));
@@ -937,7 +1064,8 @@ function buildScene(canvas) {
     box(w, h, .04, frameMat, x, y, .02, win);
   box(1.08, .03, .12, frameMat, 0, -.6, .05, win);
   const moon = new THREE.DirectionalLight(0x9aa8ff, .9); moon.position.set(1.6, 2.2, -2.5); moon.target.position.set(.2, .6, 0); scene.add(moon, moon.target);
-  glowPlane(1.8, 2, 0x6f7cff, .28, 1.45, 1.6, -.996);
+  const winGlow = glowPlane(1.8, 2, 0x6f7cff, .28, 1.45, 1.6, -.996);
+  const DAYC = new THREE.Color(0xfff0d8), DUSKC = new THREE.Color(0xff8a5c);
 
   // ---------- clock ----------
   const clock = new THREE.Group(); clock.position.set(-.62, 2.05, -.99); scene.add(clock);
@@ -957,9 +1085,21 @@ function buildScene(canvas) {
   for (let i = 0; i < 7; i++) box(.022, .17, .13, std(caseCols[i], .5), -.34 + i * .026, .1, 0, shelf, .002);
   const lean = box(.022, .17, .13, std(0xff9ec7, .5), -.13, .092, 0, shelf, .002); lean.rotation.z = -.35;
   mesh(new THREE.CylinderGeometry(.045, .035, .08, 20), std(0xeeeaf6, .7), .26, .055, 0, shelf);
-  for (let i = 0; i < 9; i++) {
-    const lf = mesh(new THREE.SphereGeometry(.03, 10, 8), std(0x3ecf8e, .7), .26 + (R() - .5) * .08, .12 + R() * .09, (R() - .5) * .07, shelf);
+  // the plant: nine leaves, up to six more as it gets watered, drooping when thirsty
+  const leaves = [];
+  for (let i = 0; i < 15; i++) {
+    const lf = mesh(new THREE.SphereGeometry(.03, 10, 8), std(0x3ecf8e, .7), .26 + (R() - .5) * (i < 9 ? .08 : .11), .12 + R() * .09 + (i < 9 ? 0 : .035), (R() - .5) * .07, shelf);
     lf.scale.set(1, 1.6, .6); lf.rotation.set(R(), R() * 3, (R() - .5) * 1.2);
+    lf.userData.base = { y: lf.position.y, rx: lf.rotation.x, rz: lf.rotation.z }; lf.visible = i < 9; leaves.push(lf);
+  }
+  const leafCol = new THREE.Color(0x3ecf8e), leafDry = new THREE.Color(0xa3a14c);
+  function setPlant(droop, extra) {
+    leaves.forEach((lf, i) => {
+      const b = lf.userData.base; lf.visible = i < 9 + extra;
+      lf.rotation.x = b.rx + droop * 1.1; lf.rotation.z = b.rz + (b.rz < 0 ? -1 : 1) * droop * .8; lf.position.y = b.y - droop * .035;
+      lf.material.color.copy(leafCol).lerp(leafDry, droop * .85);
+    });
+    renderer.shadowMap.needsUpdate = true;
   }
   const posterTex = canvasTex(512, 720, (g, w, h) => {
     g.fillStyle = '#1a1040'; g.fillRect(0, 0, w, h);
@@ -988,6 +1128,73 @@ function buildScene(canvas) {
   const hs = new THREE.Group(); hs.position.set(-.62, DESK_Y + .04, -.32); hs.rotation.set(Math.PI / 2 - .2, 0, .4); scene.add(hs);
   mesh(new THREE.TorusGeometry(.085, .01, 10, 32, Math.PI), std(0xeeeaf6, .4), 0, 0, 0, hs);
   for (const s of [-1, 1]) { const cup = mesh(new THREE.CylinderGeometry(.045, .045, .035, 24), std(0xeeeaf6, .4), s * .085, -.02, 0, hs); cup.rotation.z = Math.PI / 2; }
+
+  // ---------- router ----------
+  const router = new THREE.Group(); router.position.set(-.6, DESK_Y, -.88); router.rotation.y = .25; scene.add(router);
+  const routerMat = std(0x17142a, .4, .3);
+  box(.17, .032, .11, routerMat, 0, .016, 0, router, .008);
+  for (const s of [-1, 1]) { const an = mesh(new THREE.CylinderGeometry(.004, .005, .13, 8), routerMat, s * .07, .09, -.045, router); an.rotation.z = s * .18; }
+  const LED_ON = new THREE.Color(0x3ecf8e).multiplyScalar(2), LED_OFF = new THREE.Color(0x0b0a14), LED_AMBER = new THREE.Color(0xffa63d).multiplyScalar(2), LED_CYAN = new THREE.Color(0x7fe3ff).multiplyScalar(2.4);
+  const ledGeo = new THREE.BoxGeometry(.009, .005, .003);
+  const leds = [0, 1, 2, 3].map(i => { const m = new THREE.Mesh(ledGeo, new THREE.MeshBasicMaterial({ color: LED_ON.clone() })); m.position.set(-.045 + i * .028, .02, .0555); router.add(m); return m; });
+  let rebootStart = 0, rebootUntil = 0, boostOn = false;
+
+  // ---------- manual ----------
+  const paper = std(0xeeeaf6, .9);
+  const coverTex = canvasTex(256, 336, (g, w, h) => {
+    g.fillStyle = '#f4f0ff'; g.fillRect(0, 0, w, h); g.fillStyle = '#5b3fd0'; g.fillRect(0, 0, w, 130);
+    g.fillStyle = '#fff'; g.font = '800 38px Unbounded, Arial Black, sans-serif'; g.fillText('UPDATE', 22, 82);
+    g.fillStyle = '#2b1a63'; g.font = '700 26px Manrope, sans-serif'; g.fillText('Instruction', 22, 190); g.fillText('manual', 22, 224);
+    g.fillStyle = '#8f86b8'; g.font = '600 18px Manrope, sans-serif'; g.fillText('40 pages. Please read', 22, 300);
+  });
+  const manual = new THREE.Mesh(new THREE.BoxGeometry(.13, .006, .17), [paper, paper, std(0xffffff, .7, 0, { map: coverTex }), paper, paper, paper]);
+  manual.position.set(-.45, DESK_Y + .003, -.56); manual.rotation.y = .3; manual.castShadow = manual.receiveShadow = true; scene.add(manual);
+
+  // ---------- cables behind the desk: one neat run, or up to three tangles ----------
+  const cableMat = std(0x2e2850, .5, .1);
+  const cable = pts => { const m = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(q => V3(...q))), 90, .0065, 6), cableMat, 0, 0, 0); m.castShadow = false; return m; };
+  const tidyCable = cable([[.05, DESK_Y - .03, -.93], [.12, .5, -.945], [.14, .12, -.95], [.3, .03, -.96], [.6, .04, -.985]]);
+  const tangles = [
+    cable([[.05, DESK_Y - .03, -.93], [0, .4, -.85], [-.1, .03, -.6], [.15, .03, -.45], [.3, .05, -.62], [.05, .03, -.75], [.25, .03, -.86], [.6, .04, -.985]]),
+    cable([[-.1, DESK_Y - .03, -.93], [-.2, .3, -.8], [-.35, .03, -.5], [-.1, .03, -.36], [0, .05, -.55], [-.3, .03, -.7], [-.5, .04, -.985]]),
+    cable([[.3, DESK_Y - .03, -.9], [.4, .2, -.7], [.2, .03, -.3], [.45, .03, -.24], [.52, .04, -.6], [.35, .03, -.8], [.7, .04, -.985]]),
+  ];
+  function setCables(level) { tidyCable.visible = level === 0; tangles.forEach((m, i) => { m.visible = level > i; }); renderer.shadowMap.needsUpdate = true; }
+
+  // ---------- cat ----------
+  const cat = new THREE.Group(); cat.visible = false; scene.add(cat);
+  const fur = std(0xe0893a, .85), furL = std(0xf7d9b5, .85), furD = std(0x2a1a12, .35), nose = std(0xff9eb0, .6);
+  const cBody = mesh(new THREE.SphereGeometry(.06, 24, 16), fur, 0, 0, 0, cat);
+  const cChest = mesh(new THREE.SphereGeometry(.034, 16, 12), furL, 0, 0, 0, cat);
+  const cHead = new THREE.Group(); cat.add(cHead);
+  mesh(new THREE.SphereGeometry(.042, 24, 16), fur, 0, 0, 0, cHead).scale.set(1.12, .95, 1);
+  mesh(new THREE.SphereGeometry(.02, 12, 10), furL, 0, -.014, .033, cHead).scale.set(1.3, .8, .8);
+  mesh(new THREE.SphereGeometry(.0055, 8, 6), nose, 0, -.004, .047, cHead);
+  const cEyes = [];
+  for (const s of [-1, 1]) {
+    const ear = mesh(new THREE.ConeGeometry(.017, .032, 4), fur, s * .026, .04, -.004, cHead); ear.rotation.set(0, Math.PI / 4, -s * .35);
+    cEyes.push(mesh(new THREE.SphereGeometry(.0068, 10, 8), furD, s * .017, .007, .038, cHead));
+  }
+  const catTail = Array.from({ length: 11 }, (_, i) => mesh(new THREE.SphereGeometry(.013 - i * .0005, 10, 8), fur, 0, 0, 0, cat));
+  const paws = [-1, 1].map(s => mesh(new THREE.SphereGeometry(.014, 12, 8), furL, s * .022, .01, .05, cat));
+  const CAT_SPOTS = { keyboard: { p: V3(-.02, DESK_Y + .02, -.3), ry: .15, loaf: true }, screen: { p: V3(.07, DESK_Y, -.5), ry: -.25, loaf: false } };
+  let catSpot = null, catPet = 0, catIn = 0;
+  function poseCat(t) {
+    const loaf = CAT_SPOTS[catSpot].loaf, b = 1 + Math.sin(t * 2.2) * .02;
+    if (loaf) { cBody.position.set(0, .05, 0); cBody.scale.set(1.5, .82 * b, 1.05); cChest.position.set(.05, .045, .035); cHead.position.set(.078, .088, .03); }
+    else { cBody.position.set(0, .075, 0); cBody.scale.set(1, 1.3 * b, .95); cChest.position.set(0, .085, .042); cHead.position.set(0, .165, .012); }
+    cHead.rotation.set(Math.sin(t * 9) * .1 * Math.min(1, catPet), Math.sin(t * .5) * .35, Math.sin(t * .7) * .06);
+    const shut = catPet > 0 || t % 6 < .14;
+    for (const e of cEyes) e.scale.y = shut ? .2 : 1;
+    for (const p of paws) { p.visible = !loaf; p.scale.set(1, .7, 1.3); }
+    // the tail wraps round the front of the body; only its tip twitches
+    const sw = Math.sin(t * 1.6);
+    catTail.forEach((s, i) => {
+      const u = i / 10, a = (200 - u * (loaf ? 170 : 140)) * Math.PI / 180 + (u > .7 ? sw * (u - .7) * .8 : 0);
+      const rx = loaf ? .098 : .07, rz = loaf ? .07 : .068;
+      s.position.set(Math.cos(a) * rx, .012 + (loaf ? .006 : 0), Math.sin(a) * rz);
+    });
+  }
 
   // ---------- dust ----------
   const dot = canvasTex(32, 32, (g) => { const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(.5, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); });
@@ -1030,7 +1237,7 @@ function buildScene(canvas) {
   voidQuad.frustumCulled = false; voidQuad.renderOrder = 999; scene.add(voidQuad);
 
   // ---------- lights ----------
-  scene.add(new THREE.HemisphereLight(0x7a6ad8, 0x1a1030, .55));
+  const hemi = new THREE.HemisphereLight(0x7a6ad8, 0x1a1030, .55); scene.add(hemi);
   const fill = new THREE.PointLight(0x6f5cff, 2.5, 6, 1.5); fill.position.set(1.8, 2.4, 2); scene.add(fill);
 
   // ---------- post ----------
@@ -1128,13 +1335,23 @@ function buildScene(canvas) {
       const key = s ? [s.label, s.pct.toFixed(2), s.gb.toFixed(1), fmtSpeed(s.speed), Math.floor(s.remaining / 1000), s.file, v1].join('|') : v1;
       if (key !== screenKey) { screenKey = key; screenDirty = true; }
     },
-    sip, setEmpties(n) { while (empties.length < Math.min(n, 15)) addEmpty(empties.length, false); renderer.shadowMap.needsUpdate = true; },
+    sip, setEmpties(n) { const k = n ? (n - 1) % 10 + 1 : 0; while (pyramid.length < k) addEmpty(false); renderer.shadowMap.needsUpdate = true; },
+    setCat(spot) {
+      catSpot = spot; cat.visible = !!spot; catIn = 0;
+      if (spot) { cat.position.copy(CAT_SPOTS[spot].p); cat.rotation.y = CAT_SPOTS[spot].ry; poseCat(time); }
+      renderer.shadowMap.needsUpdate = true; busyUntil = performance.now() + 600;
+    },
+    petCat() { catPet = 1.6; },
+    setPlant, setCables,
+    routerReboot(ms) { rebootStart = performance.now(); rebootUntil = rebootStart + ms; },
+    setBoost(on) { boostOn = on; },
+    phoneBuzz() { buzz = 1.2; },
     stareDepth: 0, active: true, phoneOn: false,
     cheer() { head.userData.cheer = 1.2; },
   };
 
   // ---------- loop ----------
-  let time = 0, voidFade = 0, dayCheck = 0, lastRender = 0, lastInput = performance.now(), busyUntil = 0;
+  let buzz = 0, time = 0, voidFade = 0, dayCheck = 0, lastRender = 0, lastInput = performance.now(), busyUntil = 0;
   let slowFrames = 0, fastFrames = 0, lastMode = mode;
   for (const ev of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(ev, () => { lastInput = performance.now(); }, { passive: true });
   // 60 fps while something moves, 30 while you interact, 12 when idle, 0 when the room is off screen
@@ -1179,14 +1396,23 @@ function buildScene(canvas) {
     const flick = .92 + .08 * Math.sin(time * 3.1) * Math.sin(time * 7.3);
     scrLight.intensity = 4.5 * flick;
     kbGlowTex.offset.x = (time * .06) % 1;
-    phoneScr.material.color.setHex(api.phoneOn ? 0xb8c6ff : 0x1b1d38);
-    if (api.phoneOn) phoneScr.material.color.multiplyScalar(1.6);
+    phoneScr.material.color.setHex(api.phoneOn || buzz > 0 ? 0xb8c6ff : 0x1b1d38);
+    if (api.phoneOn || buzz > 0) phoneScr.material.color.multiplyScalar(1.6);
 
     // sky, clock
     if (time > dayCheck) {
-      dayCheck = time + 30; const d = new Date(); const hr = d.getHours() + d.getMinutes() / 60;
-      skyMat.uniforms.uDay.value = THREE.MathUtils.clamp(Math.sin((hr - 6) / 12 * Math.PI) * 1.4 + .1, 0, 1) * .85;
-      skyMat.uniforms.uRain.value = d.getDate() % 3 === 0 || skyMat.uniforms.uDay.value < .05 ? 1 : 0;
+      // the window and the light through it follow the local clock: night, dawn, day, dusk
+      dayCheck = time + 30; const d = new Date(); const hr = d.getHours() + d.getMinutes() / 60, cl = THREE.MathUtils.clamp;
+      const day = cl(Math.sin((hr - 6) / 12 * Math.PI) * 1.4 + .1, 0, 1) * .85;
+      const dusk = cl(Math.max(1 - Math.abs(hr - 6.6) / 1.3, 1 - Math.abs(hr - 19.2) / 1.3), 0, 1);
+      const su = cl((hr - 5.5) / 14.5, 0, 1);
+      skyMat.uniforms.uDay.value = day; skyMat.uniforms.uDusk.value = dusk;
+      skyMat.uniforms.uSun.value.set(.12 + su * .76, .3 + Math.sin(su * Math.PI) * .5);
+      skyMat.uniforms.uRain.value = d.getDate() % 3 === 0 || day < .05 ? 1 : 0;
+      moon.color.set(0x9aa8ff).lerp(DAYC, day).lerp(DUSKC, dusk * .7); moon.intensity = .9 + day * 1.2 + dusk * .4;
+      winGlow.material.color.set(0x6f7cff).lerp(DAYC, day).lerp(DUSKC, dusk * .7).multiplyScalar(.28 + day * .22 + dusk * .2);
+      hemi.intensity = .55 + day * .25;
+      renderer.shadowMap.needsUpdate = true;
     }
     skyMat.uniforms.uTime.value = time;
     const now = new Date(); const s = now.getSeconds() + now.getMilliseconds() / 1000, m = now.getMinutes() + s / 60, h = now.getHours() % 12 + m / 60;
@@ -1220,7 +1446,7 @@ function buildScene(canvas) {
       bubbles.material.opacity = e * .8;
       if (u >= 1) {
         can.position.copy(CAN_REST); can.rotation.set(0, -.6, 0); bubbles.material.opacity = 0;
-        if (sipAnim.last) { addEmpty(empties.length % 15, true); if (empties.length > 15) scene.remove(empties.shift()); crushAnim = { t: 0 }; }
+        if (sipAnim.last) { if (pyramid.length >= PYR.length) topple(); addEmpty(true); crushAnim = { t: 0 }; }
         sipAnim = null;
       }
     }
@@ -1231,12 +1457,45 @@ function buildScene(canvas) {
       if (u >= 1) crushAnim = null;
     }
     if (sipAnim || crushAnim || cheer > 0) renderer.shadowMap.needsUpdate = true;
-    for (const e of empties) if (e.userData.drop !== undefined) {
+    for (const e of pyramid) if (e.userData.drop !== undefined) {
       renderer.shadowMap.needsUpdate = true; busyUntil = performance.now() + 100;
       e.userData.drop += dt * 2; const u = Math.min(1, e.userData.drop);
-      e.position.y = DESK_Y + .05 + (1 - u) ** 2 * .3;
+      e.position.y = e.userData.y0 + (1 - u) ** 2 * .3;
       if (u >= 1) delete e.userData.drop;
     }
+    // a toppled pyramid: cans tumble, bounce, roll onto their sides and stay where they land
+    for (let i = falling.length - 1; i >= 0; i--) {
+      const e = falling[i], d = e.userData, v = d.v, p = e.position;
+      busyUntil = performance.now() + 100; renderer.shadowMap.needsUpdate = true;
+      v.y -= 3.5 * dt; p.addScaledVector(v, dt);
+      e.rotation.x += d.w.x * dt; e.rotation.y += d.w.y * dt; e.rotation.z += d.w.z * dt;
+      if (p.y < DESK_Y - .02) d.low = true;
+      const over = Math.abs(p.x) < .93 && p.z > -.96 && p.z < -.2, ground = over && !d.low ? DESK_Y + .034 : .034;
+      if (p.y <= ground) {
+        p.y = ground; v.y = Math.abs(v.y) * .25; v.x *= .6; v.z *= .6; d.w.multiplyScalar(.5);
+        e.rotation.x += (Math.round((e.rotation.x - Math.PI / 2) / Math.PI) * Math.PI + Math.PI / 2 - e.rotation.x) * .3;
+        e.rotation.z += (Math.round(e.rotation.z / Math.PI) * Math.PI - e.rotation.z) * .3;
+      }
+      if ((d.life -= dt) <= 0) { falling.splice(i, 1); fallen.push(e); }
+    }
+
+    // cat
+    if (cat.visible) {
+      catIn = Math.min(1, catIn + dt * 2.5); cat.scale.setScalar(Math.max(.001, ease(catIn)));
+      poseCat(time); catPet = Math.max(0, catPet - dt);
+      if (catIn < 1 || catPet > 0) { busyUntil = performance.now() + 100; renderer.shadowMap.needsUpdate = true; }
+    }
+    // phone buzz
+    if (buzz > 0) { buzz = Math.max(0, buzz - dt); phone.rotation.y = .35 + Math.sin(time * 90) * .04 * buzz; busyUntil = performance.now() + 100; }
+    // router lights: off then amber while it reboots, a busy data light, cyan while boosted
+    const pn = performance.now();
+    leds.forEach((m, i) => {
+      let c = LED_ON;
+      if (pn < rebootUntil) c = pn - rebootStart < 4000 ? LED_OFF : (Math.floor(time * 3) + i) % 2 ? LED_AMBER : LED_OFF;
+      else if (i === 3) c = Math.sin(time * (boostOn ? 31 : 11)) > .2 ? (boostOn ? LED_CYAN : LED_ON) : LED_OFF;
+      else if (i === 2 && boostOn) c = LED_CYAN;
+      m.material.color.copy(c);
+    });
 
     // void
     const want = mode === 'stare' ? 1 : 0;
@@ -1260,7 +1519,9 @@ function buildScene(canvas) {
 const $ = id => document.getElementById(id);
 const KEY = 'uws.v1';
 const SIPS_PER_CAN = 12;
-const fresh = () => ({ start: 0, cycle: 0, sips: 0, posts: 0, likes: 0, stareMs: 0, bestStare: 0, mash: 0, trophies: {}, lastSeen: 0, muted: false });
+const fresh = () => ({ start: 0, cycle: 0, sips: 0, posts: 0, likes: 0, stareMs: 0, bestStare: 0, mash: 0, trophies: {}, lastSeen: 0, muted: false,
+  shift: 0, boost: null, router: null, routerNext: 0, luckyRouter: false, drama: {}, chat: [], chatRead: 0, chatFired: [], chatNext: 0, fiveMin: 0, banter: 0,
+  manual: 0, manualAt: 0, plant: { at: 0, n: 0 }, cables: 0, cat: { next: 0, until: 0, spot: 'keyboard', pets: 0 }, door: { next: 0, ring: 0 }, lastSip: 0 });
 let S = fresh();
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { }
 if (!S.start && window.claude?.hot?.data?.start) Object.assign(S, window.claude.hot.data);
@@ -1268,7 +1529,14 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 window.claude?.hot?.snapshot?.(() => S);
 
 const now = () => Date.now();
-const elapsed = () => S.start ? now() - S.start : 0;
+// The update's own clock: real time, plus or minus what the router and restarts won or lost.
+// While the router reboots, the update stands still.
+const boostAt = t => S.boost ? .5 * Math.max(0, Math.min(t, S.boost.t1) - S.boost.t0) : 0;
+function elapsed() {
+  if (!S.start) return 0;
+  const t = S.router && now() < S.router.t1 ? S.router.t0 : now();
+  return Math.max(0, t - S.start + S.shift + boostAt(t));
+}
 // each update starts from the version the previous one installed
 const ver = () => [S.cycle ? `v3.${1 + S.cycle}.0` : 'v3.1.2', `v3.${2 + S.cycle}.0`];
 
@@ -1486,8 +1754,9 @@ $('shareCopy').onclick = async () => {
 };
 // While the dialog is open, keys stay inside it (no 1/2/3 activities behind it).
 addEventListener('keydown', e => {
-  if ($('share').hidden) return;
-  if (e.key === 'Escape') closeShare();
+  const open = ['share', 'awayDlg'].find(id => !$(id).hidden);
+  if (!open) return;
+  if (e.key === 'Escape') (open === 'share' ? closeShare : closeAway)();
   e.stopImmediatePropagation();
 }, true);
 
@@ -1503,7 +1772,7 @@ function toast(html, plain) {
 $('cards').innerHTML = CARDS.map(([k, h, p]) => `<article class="card"><div class="art">${CARD_ART[k]}</div><div class="txt"><h3>${h}</h3><p>${p}</p><span class="stat" id="cs-${k}"></span></div></article>`).join('');
 const setText = (id, v) => { const el = $(id); if (el.textContent !== v) el.textContent = v; };
 function renderFront() {
-  const st = status(elapsed());
+  const st = shown();
   if (!S.start) { setText('startBtn', 'Start waiting'); setText('startMeta', '40 hours · 1 player · keeps going while closed'); }
   else if (st.done) { setText('startBtn', 'See the result'); setText('startMeta', 'The update finished'); }
   else { setText('startBtn', 'Continue waiting'); setText('startMeta', `${st.pct.toFixed(1)}% · ${fmtDur(st.remaining)} left`); }
@@ -1538,8 +1807,13 @@ function drink() {
   if (!scene.sip(last)) return;
   busy = true; setActsDisabled(true);
   if (first) sfx.pop(); sfx.sip();
+  const flat = S.sips % SIPS_PER_CAN && S.lastSip && now() - S.lastSip > 2 * HOUR;
   setTimeout(() => {
-    S.sips++; save(); unlock('sip1');
+    S.sips++; S.lastSip = now(); save(); unlock('sip1');
+    if (flat) toast('It went flat. You drink it anyway.', true);
+    const cans = S.sips / SIPS_PER_CAN;
+    if (last && cans % 10 === 0) unlock('pyramid');
+    if (last && cans > 10 && cans % 10 === 1) { sfx.topple(); unlock('topple'); toast('<b>The pyramid comes down.</b> Eleven was one too many.', true); }
     if (last) { sfx.crush(); unlock('can1'); if (S.sips >= SIPS_PER_CAN * 6) unlock('can6'); if (S.cycle >= 1) unlock('hydro'); toast('<b>Can finished.</b> A fresh one appears, as they do.', true); }
     $('sDrink').textContent = canLabel(); busy = false; setActsDisabled(false);
   }, 2650);
@@ -1554,22 +1828,22 @@ function openPhone() {
     mountFeed($('feed'), {
       onSeen() {
         S.posts++; batt = Math.max(.02, batt - .004); sfx.tick();
-        $('phCount').textContent = `${S.posts.toLocaleString('en-US')} seen`;
-        $('sPhone').textContent = `${S.posts.toLocaleString('en-US')} posts seen`;
+        if (!squadOpen) $('phCount').textContent = `${S.posts.toLocaleString('en-US')} seen`;
+        renderUnread();
         unlock('post1'); if (S.posts >= 100) unlock('post100'); if (S.posts >= 1000) unlock('post1000');
         drawBatt(); if (S.posts % 10 === 0) save();
       },
       onLike(on) { if (on) { S.likes++; sfx.like(); if (S.likes >= 25) unlock('like25'); save(); } },
     });
   }
-  unlock('post1'); drawBatt(); $('feed').focus?.();
+  unlock('post1'); drawBatt(); phoneTab(unread() ? 'squad' : squadOpen ? 'squad' : 'feed'); if (!squadOpen) $('feed').focus?.();
 }
 function drawBatt() {
   $('battPct').textContent = Math.round(batt * 100) + '%';
   $('batt').style.setProperty('--b', batt); $('batt').classList.toggle('low', batt < .2);
 }
 function closeOverlays() {
-  $('phone').hidden = true; $('stare').hidden = true; $('dock').classList.remove('away');
+  squadOpen = false; $('phone').hidden = true; $('stare').hidden = true; $('dock').classList.remove('away');
   if (stare.on) endStare();
   setMode('play');
 }
@@ -1599,6 +1873,364 @@ addEventListener('pointermove', e => stareMove(e.movementX || 0, e.movementY || 
 addEventListener('touchmove', () => stareMove(20, 20), { passive: true });
 setInterval(() => { stare.moved = Math.max(0, stare.moved - 8); }, 500);
 
+// ---------- things to read, things people say ----------
+const MIN = 60e3;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Your squad, waiting in the lobby: each friend's update runs at its own offset from yours.
+const SQUAD = [
+  { id: 'mara', hue: 330, off: 6 * HOUR, done: 'IM IN. see you in there' },
+  { id: 'jonno', hue: 200, off: -3 * HOUR, done: 'finally. wait, where is everyone' },
+  { id: 'kit', hue: 140, off: 1.5 * HOUR, done: 'mine finished. how is yours not done' },
+];
+const SQUAD_SCRIPT = [
+  [0.3, 'mara', 'u on yet?'], [2, 'jonno', 'lobby is up whenever you are'], [8, 'kit', 'mine says 40%. what does yours say'],
+  [12.3, 'jonno', 'stuck at 12% too? it always does that'], [25, 'mara', 'we are starting without you'],
+  [40, 'kit', 'did you try restarting the router'], [50, 'jonno', 'halfway!! only another whole half'],
+  [61.5, 'mara', 'mine paused too. server busy apparently'], [75, 'kit', 'bring snacks when you finally get here'],
+  [89, 'jonno', 'verifying files is the worst part'], [95, 'mara', 'we already finished the first raid btw'],
+  [99.2, 'kit', '99% is a lie we tell ourselves'],
+];
+const BANTER = ['anyone want food', 'is it just me or is the download slower at night', 'i have watched the bar for 20 minutes straight',
+  'brb making tea', 'the dino on your desk is staring at me through the call', 'remember when games came on a disc',
+  'patch notes say "improved stability". improved whose', 'ok who restarted the router', 'i finished a whole can just to have something to do',
+  'what is a .pak file and why do i have 400 of them', 'still here', 'tried staring at the wall. honestly not bad',
+  'my cat sat on the keyboard and now it says 0%', 'should we just play cards', 'my bar went backwards. BACKWARDS', 'someone say something'];
+const REPLIES = [
+  ['still', 'Still updating', ['same', 'classic', 'we know. we can see your bar']],
+  ['five', 'Five more minutes', ['ok', 'you said that an hour ago', 'sure', 'we started a second match', 'we are not falling for it again']],
+  ['start', 'Start without me', ['already did', 'we never waited', 'ok. see you next season']],
+  ['pct', 'What % are you at?', null],
+];
+const STALL = ['Almost done', 'Still almost done', 'Do not turn off your console', 'This may take a few minutes', 'Finishing up', 'Finishing up the finishing up', 'Any moment now'];
+const MANUAL = ['Welcome, and thank you for buying this game. Before you play, please update.',
+  'Controls: press any button to continue waiting.', 'Health and safety: take a break every hour. You will have plenty.',
+  'Your save data is stored in the cloud. The cloud is also updating.', 'Do not turn off your console while the light is blinking. The light is always blinking.',
+  'Chapter 1: The Lobby. Your friends are already here.', 'Tip: sparkling water does not speed up the download, but each sip passes about eight seconds.',
+  'Online play requires the latest version. You do not have the latest version.', 'The story so far: a hero sits down, eager. Then, the bar.',
+  'Accessibility: all waiting can be done with one hand.', 'Did you know? The progress bar contains 98.6 GB of hope.',
+  'Page 12 is intentionally slow, as a tribute.', 'Chapter 2: Verifying. Here, files are counted, then counted again.',
+  'Troubleshooting: if the download stalls, wait. If it does not stall, also wait.', 'Characters: You. The bar. A dinosaur, possibly sentient.',
+  'Legal: by reading this page you agree to the next update.', 'Tip: staring into the void is free and refills itself.',
+  'Map of the world (not yet downloaded).', 'Combat: coming in a future update.', 'Halfway through the manual. The bar has thoughts about that.',
+  'Trophies are tracked automatically, like your patience.', 'Crafting: combine ten empty cans to make a pyramid. Do not add an eleventh.',
+  'The weather in the game matches the weather outside, because you will be here a while.', 'Chapter 3: Decompressing. Small files become large files. Much like feelings.',
+  'Tip: the cat is not part of the game. Nobody knows where it comes from.', 'Networking: for best results, stand near the router and look hopeful.',
+  'Credits (part 1 of 14).', 'Credits (part 2 of 14). Special thanks to everyone who waited.', 'Pets: petting the cat does not help either, but it is nice.',
+  'Chapter 4: Installing. Please do not look directly at the 99%.', 'Known issues: time.', 'If you are reading this, the update is probably still going.',
+  'Season pass content requires the season pass update.', 'Tip: houseplants appreciate water more than progress bars do.', 'Bonus content: this page.',
+  'Glossary. Patch (noun): a small thing that takes a long time.', 'Chapter 5: Finalizing. Finality is relative.',
+  'You are nearly at the end of the manual. Do not get your hopes up.', 'Thank you for reading. Please keep this manual for future updates.',
+  'The end. Press any button to start the next update.'];
+const NOTES = ['Improved stability.', 'Fixed a typo in the end user licence agreement.', 'Improved loading times on the loading screen.',
+  'Rebalanced the progress bar for a more consistent waiting experience.', 'The stall at 12% is now 4% more authentic.',
+  'Fixed an issue where the download could finish.', 'Reduced the size of the update by 0.1 GB. Added 0.3 GB.', 'Shaders are now compiled twice, for safety.',
+  'Sparkling water is now 3% more sparkling.', 'Added a new loading tip: be patient.', 'Fixed a bug that let players skip the intro. The intro is now 40 minutes.',
+  'Corrupted files are now corrupted less often, but more dramatically.', 'Router restarts now feel more effective.', 'The dinosaur is now 8% more judgemental.',
+  'Improved how the cat walks onto keyboards.', 'The doorbell now rings at the worst possible moment, as intended.', 'Removed 2,341 files. Re-added them.',
+  'Fixed an issue where players could see their friends having fun.', 'Patch notes are now longer.',
+  'Further improved stability. Stability is now at an all-time high of 61%.', 'Added support for future updates.', 'Your previous update has been updated.',
+  'Rebalanced 99%. It now lasts longer.', 'Fixed an issue where the game could be played.', 'Added a new season. It begins after the next update.',
+  'Performance: the update now waits more efficiently.', 'Clarified that "a few minutes" is a feeling, not a unit of time.', 'Removed the option to cancel. Nobody used it.',
+  'Known issue: the update is still updating.', 'Thank you for reading the patch notes. You are the first.'];
+const DELIVERIES = [
+  ['A six-pack of sparkling water', 'Sensible. Your can supply was already infinite, but now it feels earned.'],
+  ['A new router from your internet provider', 'You plug it in. The next router restart is guaranteed to help.', () => { S.luckyRouter = true; }],
+  ['Cat treats you do not remember ordering', 'You shake the bag once. Something furry will be along shortly.', () => { if (!catHere()) S.cat.next = Math.min(S.cat.next, now() + 3 * MIN); }],
+  ['A parcel for your neighbour', 'You are now responsible for it, forever.'],
+  ['A pizza', 'It took 25 minutes, which in update time is nothing at all.'],
+  ['The physical edition of the game', 'The disc inside says: please download the update.'],
+];
+
+// ---------- what the bar shows ----------
+// The real progress, dressed up: a router reboot, a corrupted-file scare, the 99% stall.
+const REDL = 25 * MIN;
+function elAt(pct) { let a = 0, b = TOTAL; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (status(m).pct < pct) a = m; else b = m; } return a; }
+function shown() {
+  const el = elapsed(), st = status(el), d = S.drama, t = now();
+  if (!S.start || st.done) return st;
+  if (S.router && t < S.router.t1) {
+    const step = ['all lights off', 'power light on', 'searching for a signal', 'lights blinking hopefully'][Math.min(3, Math.floor((t - S.router.t0) / 10000))];
+    return { ...st, label: 'Connection lost. Waiting for the router', kind: 'wait', speed: 0, file: `Router restarting: ${step}` };
+  }
+  if (d && d.c === S.cycle && d.t0 && t - d.t0 < REDL) {
+    const s2 = status(el - d.back * (1 - (t - d.t0) / REDL));
+    return { ...s2, label: 'Re-downloading corrupted files', kind: 'dl', speed: s2.speed * 3 + 40, remaining: st.remaining };
+  }
+  if (st.stage === 9) return { ...st, label: STALL[Math.floor(t / 25000) % STALL.length] };
+  if (S.boost && t < S.boost.t1 && st.kind === 'dl') return { ...st, label: 'Downloading update, router boosted', speed: st.speed * 1.5 };
+  return st;
+}
+
+// ---------- prompts, blackout, away summary ----------
+let promptKey = null;
+function showPrompt(key, title, text, buttons) {
+  if (promptKey) return false;
+  promptKey = key; $('promptTitle').textContent = title; $('promptText').textContent = text;
+  $('promptBtns').innerHTML = buttons.map(([label], i) => `<button class="btn${i ? '' : ' primary'}" type="button" data-i="${i}">${label}</button>`).join('');
+  $('promptBtns').querySelectorAll('button').forEach(b => b.onclick = () => { hidePrompt(key); sfx.click(); buttons[+b.dataset.i][1](); });
+  $('prompt').hidden = false; return true;
+}
+function hidePrompt(key) { if (promptKey === key) { promptKey = null; $('prompt').hidden = true; } }
+function blackout(text, ms, then) {
+  $('blackoutText').textContent = text; $('blackout').hidden = false; $('dock').classList.add('away');
+  setTimeout(() => { $('blackout').hidden = true; if (mode === 'play') $('dock').classList.remove('away'); then(); }, ms);
+}
+let awayNote = null;
+function showAway() {
+  if (!awayNote) return;
+  $('awayList').innerHTML = awayNote.map(l => `<li>${esc(l)}</li>`).join(''); awayNote = null;
+  $('awayDlg').hidden = false; $('awayOk').focus();
+}
+function closeAway() { $('awayDlg').hidden = true; }
+$('awayOk').onclick = closeAway;
+
+// ---------- squad chat ----------
+const friend = id => SQUAD.find(f => f.id === id);
+const avatar = id => { const f = friend(id); return `<i class="av" style="--h:${f.hue}">${id[0].toUpperCase()}</i>`; };
+const unread = () => S.chat.slice(S.chatRead).filter(m => m.f !== 'you').length;
+let squadOpen = false, logLen = -1, replyBusy = false;
+function addMsg(f, t) {
+  S.chat.push({ f, t, at: now() });
+  if (S.chat.length > 80) { const cut = S.chat.length - 80; S.chat.splice(0, cut); S.chatRead = Math.max(0, S.chatRead - cut); logLen = -1; }
+}
+function notifyChat(n) {
+  if (squadOpen) { renderSquad(); return; }
+  const m = S.chat[S.chat.length - 1];
+  if (location.hash === '#play') toast(`${avatar(m.f)}<div><small>${m.f}${n > 1 ? ` and ${n - 1} more` : ''}</small><b>${esc(m.t)}</b></div>`);
+  sfx.buzz(); scene?.phoneBuzz(); renderUnread();
+}
+function renderUnread() {
+  const n = unread();
+  $('squadBadge').hidden = !n; $('squadBadge').textContent = n;
+  if (n) $('sPhone').textContent = `${n} new ${n === 1 ? 'message' : 'messages'}`;
+  else $('sPhone').textContent = `${S.posts.toLocaleString('en-US')} posts seen`;
+}
+// Fires every scripted message the update has passed, plus a bit of idle chatter.
+function squadTick(notify) {
+  const el = elapsed(), raw = status(el); let n = 0;
+  const fire = (id, f, t) => { if (S.chatFired.includes(id)) return; S.chatFired.push(id); addMsg(f, t); n++; };
+  SQUAD_SCRIPT.forEach(([p, f, t], i) => { if (raw.pct >= p) fire('s' + i, f, t); });
+  for (const fr of SQUAD) if (status(el + fr.off).done) fire('d' + fr.id, fr.id, fr.done);
+  if (raw.done) { fire('y1', 'mara', 'FINALLY. get in here'); fire('y2', 'kit', 'wait. mine wants another update now'); }
+  if (!S.chatNext) S.chatNext = now() + rnd(8, 20) * MIN;
+  if (now() >= S.chatNext) {
+    S.chatNext = now() + rnd(30, 60) * MIN; S.banter = (S.banter || 0) + 1;
+    addMsg(SQUAD[S.banter % 3].id, BANTER[(S.banter * 7) % BANTER.length]); n++;
+  }
+  if (n) { save(); if (notify) notifyChat(n); }
+  return n;
+}
+function renderSquad() {
+  const el = elapsed();
+  const row = (name, hue, s, you) => `<div class="sq-f${s.done ? ' done' : ''}">${you ? `<i class="av" style="--h:${hue}">Y</i>` : avatar(name)}<b>${you ? 'you' : name}</b><em>${s.done ? 'In the game' : s.pct.toFixed(1) + '%'}</em><span class="bar"><i style="width:${s.pct}%"></i></span></div>`;
+  $('sqFriends').innerHTML = SQUAD.map(f => row(f.id, f.hue, status(el + f.off))).join('') + row('you', 45, shown(), true);
+  if (logLen !== S.chat.length) {
+    logLen = S.chat.length;
+    $('sqLog').innerHTML = S.chat.length ? S.chat.map(m => `<div class="msg${m.f === 'you' ? ' you' : ''}">${m.f === 'you' ? '' : `<small>${m.f}</small>`}${esc(m.t)}</div>`).join('')
+      : '<p class="sq-empty">Nobody has said anything yet. They will.</p>';
+    $('sqLog').scrollTop = 1e6;
+  }
+  S.chatRead = S.chat.length; renderUnread(); unlock('squad');
+}
+$('sqReply').innerHTML = REPLIES.map(([k, label]) => `<button type="button" data-k="${k}">${label}</button>`).join('');
+$('sqReply').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || replyBusy) return;
+  const [k, label, answers] = REPLIES.find(r => r[0] === b.dataset.k);
+  addMsg('you', label); sfx.click(); renderSquad(); save();
+  if (k === 'five') { S.fiveMin = (S.fiveMin || 0) + 1; if (S.fiveMin >= 5) unlock('fivemin'); }
+  replyBusy = true; $('sqReply').querySelectorAll('button').forEach(x => x.disabled = true);
+  setTimeout(() => {
+    const f = SQUAD[Math.floor(Math.random() * 3)], s = status(elapsed() + f.off);
+    const t = answers ? (k === 'five' ? answers[Math.min(S.fiveMin - 1, answers.length - 1)] : answers[Math.floor(Math.random() * answers.length)])
+      : s.done ? 'i am in the game. you are not' : `${s.pct.toFixed(1)}%. you?`;
+    addMsg(f.id, t); save(); notifyChat(1);
+    replyBusy = false; $('sqReply').querySelectorAll('button').forEach(x => x.disabled = false);
+  }, rnd(1800, 3600));
+});
+function phoneTab(tab) {
+  squadOpen = tab === 'squad';
+  $('tabFeed').setAttribute('aria-selected', !squadOpen); $('tabSquad').setAttribute('aria-selected', squadOpen);
+  $('feed').hidden = squadOpen; $('squad').hidden = !squadOpen;
+  $('phTitle').textContent = squadOpen ? 'squad' : 'feed';
+  $('phCount').textContent = squadOpen ? '3 friends, all ahead of you' : `${S.posts.toLocaleString('en-US')} seen`;
+  if (squadOpen) { logLen = -1; renderSquad(); }
+}
+$('tabFeed').onclick = () => { sfx.click(); phoneTab('feed'); };
+$('tabSquad').onclick = () => { sfx.click(); phoneTab('squad'); };
+
+// ---------- around the room ----------
+const catHere = () => S.cat.until > now();
+const plantAt = () => S.plant.at || S.start || now();
+const thirsty = (t = now()) => t - plantAt() > 8 * HOUR;
+const droop = () => Math.min(1, Math.max(0, (now() - plantAt() - 8 * HOUR) / (6 * HOUR)));
+const cableLevel = (t = now()) => Math.min(3, Math.max(0, Math.floor((t - (S.cables || (S.start || now()) - 6 * HOUR)) / (6 * HOUR))));
+const downloading = st => ['dl', 'net', 'wait'].includes(st.kind) && !st.done;
+let roomKey = '', catShown = false;
+function syncRoom3D() {
+  if (!scene) return;
+  const here = catHere();
+  if (here !== catShown) { catShown = here; scene.setCat(here ? S.cat.spot : null); }
+  const key = [droop().toFixed(2), Math.min(6, S.plant.n || 0), cableLevel(), !!(S.boost && now() < S.boost.t1)].join();
+  if (key === roomKey) return; roomKey = key;
+  scene.setPlant(droop(), Math.min(6, S.plant.n || 0)); scene.setCables(cableLevel()); scene.setBoost(!!(S.boost && now() < S.boost.t1));
+}
+function restartRouter() {
+  const t = now(), raw = status(elapsed());
+  if (S.router || t < S.routerNext || !downloading(raw)) return updateRoom();
+  S.router = { t0: t, t1: t + 40e3, ok: S.luckyRouter || Math.random() < .5 }; S.luckyRouter = false; S.routerNext = t + 30 * MIN; save();
+  unlock('router'); sfx.router(); scene?.routerReboot(40e3);
+  toast('You unplug the router, count to ten and plug it back in.', true); updateRoom();
+}
+function settleRouter() {
+  const r = S.router, t = now(); S.router = null;
+  S.shift -= r.t1 - r.t0;
+  if (r.ok) {
+    if (S.boost) S.shift += boostAt(t);
+    S.boost = { t0: t, t1: t + HOUR };
+    toast('<b>Back online, and somehow faster.</b> Download speed is up by half for an hour.', true); unlock('routerwin'); sfx.chime();
+  } else {
+    S.shift -= 10 * MIN; toast('<b>Back online.</b> The download lost its place and redid the last 10 minutes.', true); sfx.error();
+  }
+  save(); syncRoom3D(); updateRoom();
+}
+function openReader(title, html) { $('roomList').hidden = true; $('reader').hidden = false; $('readerTitle').textContent = title; $('readerBody').innerHTML = html; $('readerBack').focus(); }
+function closeReader() { $('reader').hidden = true; $('roomList').hidden = false; }
+function readManual() {
+  const t = now(); let note = '';
+  if (S.manual < MANUAL.length && (!S.manualAt || t - S.manualAt >= HOUR)) { S.manual++; S.manualAt = t; save(); if (S.manual >= MANUAL.length) unlock('manual'); }
+  else if (S.manual < MANUAL.length) note = `Page ${S.manual + 1} unlocks in ${fmtDur(HOUR - (t - S.manualAt))}. The manual is paced to match the update.`;
+  else note = 'That was the last page. You could read it again, but you will not.';
+  sfx.page();
+  openReader(`Manual, page ${S.manual} of ${MANUAL.length}`, `<div class="page">${MANUAL[S.manual - 1]}</div>${note ? `<small>${note}</small>` : ''}`);
+}
+function readNotes() {
+  const n = Math.max(3, Math.ceil(NOTES.length * Math.min(1, shown().pct / 100)));
+  sfx.page(); unlock('notes');
+  openReader(`${ver()[1]} patch notes`, `<ol>${NOTES.slice(0, n).map(x => `<li>${x}</li>`).join('')}</ol><small>${n < NOTES.length ? 'More notes arrive as the update downloads.' : 'That is all of them.'}</small>`);
+}
+function waterPlant() {
+  sfx.water();
+  if (thirsty()) {
+    S.plant.at = now(); S.plant.n = (S.plant.n || 0) + 1; save();
+    toast(S.plant.n <= 6 ? 'The plant perks up, and grows a new leaf. It is doing better than the update.' : 'The plant perks up. It is doing better than the update.', true);
+    if (S.plant.n >= 5) unlock('plant');
+  } else toast('The soil is still damp. You are watering it out of boredom.', true);
+  syncRoom3D(); updateRoom();
+}
+function tidyCables() {
+  sfx.page();
+  if (!cableLevel()) toast('They are already tidy. You re-tidy them anyway.', true);
+  else { S.cables = now(); save(); unlock('cables'); toast('You untangle the cables and bundle them neatly. Nothing downloads faster, but it feels like it should.', true); }
+  syncRoom3D(); updateRoom();
+}
+const PETS = ['It purrs.', 'It leans into your hand.', 'It allows this.', 'It purrs louder than the router hums.', 'It nibbles your finger, then purrs.'];
+function petCat() {
+  if (!catHere()) return updateRoom();
+  S.cat.pets = (S.cat.pets || 0) + 1; save(); sfx.purr(); scene?.petCat();
+  if (S.cat.pets >= 10) unlock('pet');
+  toast(PETS[S.cat.pets % PETS.length], true);
+}
+function updateRoom() {
+  const t = now(), raw = status(elapsed()), set = (id, v) => setText(id, v);
+  const here = catHere();
+  $('rCat').hidden = !here;
+  if (here) set('rCatS', `${S.cat.spot === 'screen' ? 'Sitting in front of the screen' : 'Lying on your keyboard'} · petted ${S.cat.pets || 0} times`);
+  const rb = $('bRouter');
+  if (S.router) { set('rRouterS', 'Rebooting. The lights are doing things.'); rb.disabled = true; }
+  else if (t < S.routerNext) { set('rRouterS', `It needs ${fmtDur(S.routerNext - t)} before it can take another restart`); rb.disabled = true; }
+  else if (!downloading(raw)) { set('rRouterS', 'The download is finished. It would not help now.'); rb.disabled = true; }
+  else { set('rRouterS', S.boost && t < S.boost.t1 ? `Boosted for another ${fmtDur(S.boost.t1 - t)}` : 'A coin flip: faster for an hour, or 10 minutes lost'); rb.disabled = false; }
+  set('rManualS', S.manual >= MANUAL.length ? 'All 40 pages read' : `Page ${S.manual} of 40 · ${!S.manualAt || t - S.manualAt >= HOUR ? 'next page ready' : `next page in ${fmtDur(HOUR - (t - S.manualAt))}`}`);
+  set('rPlantS', thirsty() ? 'The leaves are drooping' : `Watered ${fmtDur(t - plantAt())} ago`);
+  $('rPlant').classList.toggle('hot', thirsty());
+  const lvl = cableLevel(); set('rCablesS', ['Neatly bundled', 'A bit of a mess', 'A proper tangle', 'A nest. Something may live in there'][lvl]);
+  $('rCables').classList.toggle('hot', lvl >= 2);
+  set('rNotesS', `${ver()[1]} · ${Math.max(3, Math.ceil(NOTES.length * Math.min(1, raw.pct / 100)))} notes so far`);
+  set('sRoom', here ? 'The cat is here' : S.door.ring ? 'Someone is at the door' : thirsty() ? 'The plant looks thirsty'
+    : S.boost && t < S.boost.t1 ? 'Router boost active' : lvl >= 2 ? 'The cables are a mess' : 'Router, plant, manual');
+}
+function openRoom() { closeReader(); updateRoom(); $('room').classList.add('open'); $('drawer').classList.remove('open'); $('roomClose').focus(); }
+function closeRoom() { $('room').classList.remove('open'); }
+$('roomClose').onclick = closeRoom; $('readerBack').onclick = closeReader;
+$('bRouter').onclick = restartRouter; $('bManual').onclick = readManual; $('bPlant').onclick = waterPlant;
+$('bCables').onclick = tidyCables; $('bNotes').onclick = readNotes; $('bCat').onclick = petCat;
+
+// ---------- the doorbell ----------
+let atDoor = false, lastDing = 0;
+function ringDoor() {
+  S.door.ring = now(); lastDing = now(); save(); sfx.doorbell();
+  showPrompt('door', 'Someone is at the door', 'The doorbell rings. It could be a delivery. It could be important. It is never important.',
+    [['Answer the door', answerDoor], ['Stay put', () => missDelivery(true)]]);
+}
+function missDelivery(here) {
+  S.door.ring = 0; S.door.next = now() + rnd(2, 4) * HOUR; save(); hidePrompt('door');
+  if (here) toast('Too late. There is a note on the door: Sorry we missed you.', true);
+  unlock('missed');
+}
+function answerDoor() {
+  atDoor = true; S.door.ring = 0; S.door.next = now() + rnd(2, 4) * HOUR; save();
+  blackout('At the door, signing for something', 6000, () => {
+    atDoor = false;
+    const [name, text, fx] = DELIVERIES[Math.floor(Math.random() * DELIVERIES.length)]; fx?.();
+    toast(`<b>${name}.</b> ${text}`, true); unlock('door'); save();
+  });
+}
+
+// ---------- restart required ----------
+function askRestart() {
+  showPrompt('restart', 'Restart required', 'Your system needs to restart to keep installing this update. Please save your progress. You have no progress.', [
+    ['Restart now', () => {
+      S.drama.rDone = true; save();
+      blackout('Restarting', 6000, () => { S.shift -= 10 * MIN; save(); toast('<b>Restarted.</b> Somehow that cost 10 minutes of update.', true); });
+    }],
+    ['Remind me later', () => {
+      const d = S.drama; d.later++; unlock('later');
+      if (d.later >= 3) { d.rDone = true; toast('It will stop asking now. Probably.', true); }
+      else { d.rAt = status(elapsed()).pct + rnd(6, 14); toast('Okay. It will ask again.', true); }
+      save();
+    }],
+  ]);
+}
+
+// ---------- everything that happens on its own, checked once a second ----------
+function life() {
+  if (!S.start) return syncRoom3D();
+  const t = now(), raw = status(elapsed()), play = location.hash === '#play';
+  if (S.router && t >= S.router.t1) settleRouter();
+  // one scare and one restart prompt per update
+  if (S.drama.c !== S.cycle) S.drama = { c: S.cycle, at: 88.6 + rnd(0, 2.6), rAt: rnd(22, 67), t0: 0, back: 0, later: 0, rDone: false };
+  const d = S.drama;
+  if (play && !d.t0 && !raw.done && raw.pct >= d.at) {
+    d.t0 = t; d.back = elapsed() - elAt(raw.pct - 6); save();
+    sfx.error(); toast('<b>Verify found 2,341 corrupted files.</b> Re-downloading them now.', true); unlock('corrupt');
+  }
+  if (play && mode === 'play' && !d.rDone && !raw.done && !S.router && raw.pct >= d.rAt && $('blackout').hidden) askRestart();
+  squadTick(true);
+  // the cat comes and goes
+  if (!S.cat.next) S.cat.next = Math.max(t + 10 * MIN, S.start + 2 * HOUR);
+  if (!catHere() && t >= S.cat.next) {
+    S.cat.until = t + rnd(35, 55) * MIN; S.cat.spot = Math.random() < .5 ? 'keyboard' : 'screen'; S.cat.next = S.cat.until + rnd(1.5, 3) * HOUR; save();
+    if (play) { toast(`A cat wanders in and ${S.cat.spot === 'screen' ? 'sits right in front of the screen' : 'lies down on your keyboard'}. It is not yours.`, true); sfx.meow(); }
+    unlock('cat');
+  }
+  if (catShown && !catHere() && play) toast('The cat leaves. It has somewhere to be.', true);
+  // the doorbell
+  if (!S.door.next) S.door.next = t + rnd(20, 50) * MIN;
+  if (!S.door.ring && !atDoor && t >= S.door.next) {
+    if (play && mode !== 'stare' && $('blackout').hidden && !promptKey) ringDoor();
+    else if (t > S.door.next + 15 * MIN) missDelivery(false);
+  }
+  if (S.door.ring && !atDoor) {
+    if (t - S.door.ring > 90e3) missDelivery(play);
+    else if (play && t - lastDing > 20e3) { lastDing = t; sfx.doorbell(); }
+  }
+  if (play) { const h = new Date().getHours(); if (h >= 5 && h < 7) unlock('dawn'); }
+  syncRoom3D();
+  if ($('room').classList.contains('open')) updateRoom(); else if (play) updateRoom();
+  if (squadOpen) renderSquad();
+}
+
 // ---------- routing ----------
 function setMode(m) {
   mode = m; scene?.setMode(m);
@@ -1614,9 +2246,9 @@ function route() {
     if (!S.start) { S.start = now(); save(); }
     unlock('start');
     window.scrollTo(0, 0);
-    closeOverlays();
+    closeOverlays(); updateRoom(); setTimeout(showAway, 400);
   } else {
-    $('phone').hidden = true; $('stare').hidden = true; if (stare.on) endStare(); $('drawer').classList.remove('open');
+    squadOpen = false; $('phone').hidden = true; $('stare').hidden = true; if (stare.on) endStare(); $('drawer').classList.remove('open'); closeRoom();
     setMode('front'); renderFront();
     if (cab) { renderCabinet(location.hash.slice(1)); $('cabinet').scrollTop = 0; }
   }
@@ -1627,11 +2259,11 @@ addEventListener('hashchange', route);
 document.addEventListener('pointerdown', () => { initAudio(S.muted); resume(); }, { once: false });
 document.querySelectorAll('.act').forEach(b => b.addEventListener('click', () => {
   sfx.click();
-  ({ drink, phone: openPhone, stare: openStare })[b.dataset.act]();
+  ({ drink, phone: openPhone, stare: openStare, room: openRoom })[b.dataset.act]();
 }));
 $('phoneDown').onclick = closeOverlays;
 $('blinkBtn').onclick = () => { sfx.blink(); closeOverlays(); };
-$('trophyBtn').onclick = () => { renderTrophies(); $('drawer').classList.add('open'); };
+$('trophyBtn').onclick = () => { renderTrophies(); closeRoom(); $('drawer').classList.add('open'); };
 $('drawerClose').onclick = () => $('drawer').classList.remove('open');
 $('muteBtn').onclick = () => { S.muted = !S.muted; setMuted(S.muted); save(); $('muteBtn').textContent = S.muted ? 'Sound off' : 'Sound on'; };
 $('muteBtn').textContent = S.muted ? 'Sound off' : 'Sound on';
@@ -1641,18 +2273,23 @@ $('prog').addEventListener('click', () => {
   if (S.mash % 3 === 1) toast(MASH[Math.floor(S.mash / 3) % MASH.length], true);
   if (S.mash >= 20) unlock('mash');
 });
-$('nextBtn').onclick = () => { S.start = now(); S.cycle++; save(); $('dock').classList.remove('done'); tick(); toast('<b>Another update is available.</b> Here we go again.', true); };
+$('nextBtn').onclick = () => { S.start = now(); S.cycle++; Object.assign(S, { shift: 0, boost: null, router: null, chatFired: [] }); save(); $('dock').classList.remove('done'); tick(); toast('<b>Another update is available.</b> Here we go again.', true); };
 addEventListener('keydown', e => {
-  if (location.hash !== '#play' || e.target.closest?.('input,textarea')) return;
-  if (e.key === 'Escape') { if ($('drawer').classList.contains('open')) $('drawer').classList.remove('open'); else closeOverlays(); }
-  if (mode === 'play') { if (e.key === '1') drink(); if (e.key === '2') openPhone(); if (e.key === '3') openStare(); }
+  if (location.hash !== '#play' || e.target.closest?.('input,textarea') || !$('blackout').hidden) return;
+  if (e.key === 'Escape') {
+    if ($('room').classList.contains('open')) { if (!$('reader').hidden) closeReader(); else closeRoom(); }
+    else if ($('drawer').classList.contains('open')) $('drawer').classList.remove('open'); else closeOverlays();
+  }
+  if (mode === 'play') { if (e.key === '1') drink(); if (e.key === '2') openPhone(); if (e.key === '3') openStare(); if (e.key === '4') openRoom(); }
   if (stare.on && !['Escape'].includes(e.key)) { stare.streak = 0; }
 });
 
 // ---------- the clock ----------
 let lastSave = 0;
+let lastLife = 0;
 function tick() {
-  const el = elapsed(); const st = status(el); const [v1, v2] = ver();
+  if (now() - lastLife >= 1000) { lastLife = now(); life(); }
+  const el = elapsed(); const st = shown(); const [v1, v2] = ver();
   scene?.setStatus(S.start ? st : null, v1, v2);
   if (S.start) {
     if (st.pct >= 12) unlock('p12'); if (st.pct >= 50) unlock('p50'); if (st.pct >= 99) unlock('p99'); if (st.done) unlock('p100');
@@ -1701,15 +2338,25 @@ function boot() {
   $('sDrink').textContent = S.sips ? canLabel() : 'Fresh can';
   $('sPhone').textContent = `${S.posts.toLocaleString('en-US')} posts seen`;
   $('sStare').textContent = S.stareMs > 1000 ? `${fmtDur(S.stareMs)} stared` : 'Not yet';
-  if (S.start && S.lastSeen && now() - S.lastSeen > HOUR) {
-    const before = status(S.lastSeen - S.start).pct, after = status(elapsed()).pct;
-    setTimeout(() => {
-      toast(`<b>Welcome back.</b> The update moved ${(after - before).toFixed(1)}% while you were away.`, true);
-      unlock('away');
-    }, 1200);
+  // While you were away: what moved, who wrote, who came by.
+  const gone = S.start && S.lastSeen ? now() - S.lastSeen : 0;
+  if (gone > 15 * MIN) {
+    const t = now(), before = status(Math.max(0, S.lastSeen - S.start + S.shift + boostAt(S.lastSeen))), after = status(elapsed());
+    const lines = [after.done ? `The update went from ${before.pct.toFixed(1)}% to done. It finished without you.` : `The update went from ${before.pct.toFixed(1)}% to ${after.pct.toFixed(1)}%.`];
+    squadTick(false);
+    const n = unread(), last = S.chat[S.chat.length - 1];
+    if (n) lines.push(`The squad sent ${n} ${n === 1 ? 'message' : 'messages'}. The latest, from ${last.f}: "${last.t}"`);
+    if (S.cat.next && S.cat.next < t - 30 * MIN) { lines.push('The cat came by, sat on your keyboard for a while and left.'); S.cat.next = t + rnd(30, 90) * MIN; S.cat.until = 0; }
+    if (S.door.next && S.door.next < t - 15 * MIN) { lines.push('A courier rang the doorbell. Nobody answered. There is a note: "Sorry we missed you."'); S.door.ring = 0; S.door.next = t + rnd(1, 3) * HOUR; setTimeout(() => unlock('missed'), 1500); }
+    if (thirsty() && !thirsty(S.lastSeen)) lines.push('The plant got thirsty.');
+    if (cableLevel() > cableLevel(S.lastSeen)) lines.push('The cables got more tangled. Nobody touched them.');
+    if (S.sips % SIPS_PER_CAN && gone > 2 * HOUR) lines.push('Your open can went flat.');
+    if (gone > HOUR) { lines.push('Your phone charged to 100%.'); setTimeout(() => unlock('away'), 1200); }
+    awayNote = lines;
   }
   S.lastSeen = S.start ? now() : 0; save();
-  route(); tick(); setInterval(tick, 250);
+  if (S.router && scene) scene.routerReboot(Math.max(0, S.router.t1 - now()));
+  renderUnread(); route(); tick(); setInterval(tick, 250);
 }
 
 // The page works without WebGL: the scene is decoration, the HUD carries the game.
