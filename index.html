@@ -355,7 +355,7 @@ p.share-note{font-size:14px;margin:10px 0 0}
     <div class="wrap">
       <div class="credit">
         <span>Update: Waiting Simulator. A small browser game about the part before the game. Progress is saved in this browser only.</span>
-        <p>Based on the comic <a href="https://www.instagram.com/p/DI7ui1CJ-jr/" target="_blank" rel="noopener">“squad up”</a> by <a href="https://www.instagram.com/andybabbitz/" target="_blank" rel="noopener">Andy Babbitz</a> (April 2025), whose fake game box gave this game its name and its three activities. The rest of the comics are worth a read.</p>
+        <p>Based on the comic <a href="https://www.instagram.com/p/DI7ui1CJ-jr/" target="_blank" rel="noopener">“squad up”</a> by <a href="https://www.instagram.com/andybabbitz/" target="_blank" rel="noopener">Andy Babbitz</a> (April 2025), whose fake game box gave this game its name and its three activities. The rest of the comics are worth a read. The hands on the cards are from Microsoft's <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a> (MIT).</p>
       </div>
       <div class="reset" id="reset"><button class="btn" id="resetBtn" type="button">Delete save</button></div>
     </div>
@@ -1547,50 +1547,36 @@ const cup = (got = true) => `<svg class="cup" viewBox="0 0 44 44" aria-hidden="t
 
 // ---- hands for the activity cards ----
 // One palette for every hand: skin, the shade where a finger bends away, outline, nail.
-const SKIN = '#f3c6a2', SKIN_SH = '#dda07c', SKIN_LINE = '#c4866a', NAIL = '#fde6dc', NAIL_LINE = '#d69a80';
-const HAND_DEFS = `<linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="${SKIN_SH}"/><stop offset=".55" stop-color="${SKIN}"/></linearGradient>`;
-// A finger or thumb lying over the front of an object: from its base (x1,y1), where it bends round
-// the edge and is shaded, to its tip (x2,y2). It tapers from wb to wt; the nail sits on top near the
-// tip and faces the viewer, with a joint crease behind it.
-function digit(x1, y1, x2, y2, wb, wt) {
-  const L = Math.hypot(x2 - x1, y2 - y1), deg = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
-  const b = wb / 2, t = wt / 2, flip = Math.abs(deg) > 90 ? ' scale(1 -1)' : '';
-  const nl = wt * .62, nh = wt * .6, nx = L - wt * .14 - nl, cx = nx - wt * .5;
-  return `<g transform="translate(${x1} ${y1}) rotate(${deg})${flip}">`
-    + `<path d="M${b} ${-b}L${L - t} ${-t}A${t} ${t} 0 0 1 ${L - t} ${t}L${b} ${b}A${b} ${b} 0 0 1 ${b} ${-b}Z" fill="url(#fg)" stroke="${SKIN_LINE}" stroke-width="1.6"/>`
-    + `<rect x="${nx}" y="${-nh / 2}" width="${nl}" height="${nh}" rx="${nh * .42}" fill="${NAIL}" stroke="${NAIL_LINE}" stroke-width="1.2"/>`
-    + `<rect x="${nx + nl * .22}" y="${-nh * .3}" width="${nl * .5}" height="${nh * .17}" rx="${nh * .085}" fill="#fff" opacity=".75"/>`
-    + `<path d="M${cx} ${-wt * .3}q-2.6 ${wt * .3} 0 ${wt * .6}" stroke="${SKIN_LINE}" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>`
-    + `</g>`;
-}
-const cuff = d => `<path d="${d}" fill="#2b1a63"/>`;
+// The hands are Microsoft's Fluent Emoji (flat, medium-light skin), MIT licence:
+// Copyright (c) Microsoft Corporation. https://github.com/microsoft/fluentui-emoji
+// Each is drawn in its own 32-unit box and placed with a transform.
+const HOLD_BACK = `<path d="M22.1324 15H16.7047C16.2821 15 15.9051 15.2657 15.763 15.6637L13.737 21.3363C13.5949 21.7343 13.2179 22 12.7953 22H3C2.44772 22 2 22.4477 2 23V29C2 29.5523 2.44772 30 3 30H16C18.5 30 19.5 28 20 26L23.0853 16.3032C23.2906 15.6583 22.8092 15 22.1324 15Z" fill="#2b1a63"/><path d="M16.75 15H22.25C22.25 14 22.5068 13.3322 23 13.25H23.75C24.3023 13.25 24.75 12.8023 24.75 12.25C24.75 12.1648 24.7393 12.082 24.7193 12.0031C24.7198 12.001 24.72 12 24.72 12L24.7163 11.9915C24.6896 11.8917 24.6479 11.7979 24.5937 11.713L24.5 11.5C24.3826 11.2105 23.9811 11 23 11L23 8H17C16.6 8 15.6667 8.66667 15.25 9V11.4484C15.25 11.9484 15.5 13 16.75 13.5C17 13.6 17 14 16.75 15Z" fill="#EEBFAA"/>`;
+const HOLD_FRONT = `<path d="M21.75 5.75C21.75 5.19772 22.1977 4.75 22.75 4.75H24.25C24.8023 4.75 25.25 5.19772 25.25 5.75C25.25 6.30228 24.8023 6.75 24.25 6.75C24.8023 6.75 25.25 7.19772 25.25 7.75C25.25 8.30228 24.8023 8.75 24.25 8.75C24.8023 8.75 25.25 9.19772 25.25 9.75C25.25 10.3023 24.8023 10.75 24.25 10.75H24C24.5523 10.75 25 11.1977 25 11.75C25 12.3023 24.5523 12.75 24 12.75H22.75C22.1977 12.75 21.75 12.3023 21.75 11.75C21.75 11.1977 22.1977 10.75 22.75 10.75C22.1977 10.75 21.75 10.3023 21.75 9.75C21.75 9.19772 22.1977 8.75 22.75 8.75C22.1977 8.75 21.75 8.30228 21.75 7.75C21.75 7.19772 22.1977 6.75 22.75 6.75C22.1977 6.75 21.75 6.30228 21.75 5.75Z" fill="#EEBFAA"/><path d="M16.9423 7.25C16.0077 7.25 15.25 8.00767 15.25 8.94231C15.25 9.52645 15.7235 10 16.3077 10H18.1C18.8594 10 19.475 9.38439 19.475 8.625C19.475 7.86561 18.8594 7.25 18.1 7.25H16.9423Z" fill="#EEBFAA"/>`;
+const HAND_TAP = `<path d="M11.4375 24.3125C9.71139 20.0968 5.73434 18.4737 4.85934 17.5675C3.98434 16.6612 3.88613 14.9733 4.85934 13.9375C6.11716 12.5987 7.42839 12.9428 8.95313 13.8437C9.46875 14.1484 11.1719 15.2812 11.1719 15.2812L11.1719 5.03124C11.1719 2.92187 12.4338 1.98999 13.5938 1.98999C14.7537 1.98999 16.1562 3.15624 16.1562 5.03124L16.1562 8.99999C16.1562 8.99999 16.7675 7.68749 18.5644 7.68749C20.3612 7.68749 20.875 9.31249 20.875 9.31249C20.875 9.31249 21.2578 8.46094 22.9297 8.46094C24.5078 8.46094 25.1719 10.1094 25.1719 10.1094C25.1719 10.1094 25.7422 9.50781 27.1484 9.50781C28.2266 9.50781 30.125 11.0312 30.125 12.6719C30.125 19.7624 29.4233 29.99 20.03 29.99C17.54 30 13.1636 28.5282 11.4375 24.3125Z" fill="#EEBFAA"/><path fill-rule="evenodd" clip-rule="evenodd" d="M12.1563 5.98438C12.1563 3.72255 12.6559 2.46731 13.0796 2.05127C12.0898 2.28963 11.1719 3.23216 11.1719 5.03125V13.9063C11.1822 14.4855 11.1875 15.0011 11.1875 15.3984C11.1875 16.1953 12.1563 16.2578 12.1563 15.3984L12.1563 5.98438ZM16.1562 8.99999V8H16.1484V12.5156C16.1484 12.7918 16.3723 13.0156 16.6484 13.0156C16.9246 13.0156 17.1484 12.7918 17.1484 12.5156L17.1484 8.02396C16.4297 8.41284 16.1562 8.99999 16.1562 8.99999ZM20.875 9.31245L20.875 9.31252C20.875 9.31252 21.0853 8.84468 21.875 8.60254V11.5313C21.875 11.8074 21.6511 12.0313 21.375 12.0313C21.0989 12.0313 20.875 11.8074 20.875 11.5313V9.31245ZM25.1719 10.1094C25.1719 10.1094 25.1693 10.1029 25.1641 10.0909V13.5C25.1641 13.7761 25.3879 14 25.6641 14C25.9402 14 26.1641 13.7761 26.1641 13.5L26.1641 9.62134C25.4693 9.79567 25.1719 10.1094 25.1719 10.1094Z" fill="#D6A089"/>`;
 
 function canArt() {
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>${HAND_DEFS}
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>
     <linearGradient id="dkCan" x1="0" x2="1"><stop offset="0" stop-color="#2a63d6"/><stop offset=".3" stop-color="#62bcff"/><stop offset=".6" stop-color="#3a8af2"/><stop offset="1" stop-color="#1c4fb8"/></linearGradient>
     <linearGradient id="dkMetal" x1="0" x2="1"><stop offset="0" stop-color="#a9b1c6"/><stop offset=".35" stop-color="#f4f6fb"/><stop offset="1" stop-color="#959db4"/></linearGradient></defs>
     <rect width="400" height="300" fill="#5b3fd0"/><circle cx="340" cy="30" r="120" fill="#6649dc"/><circle cx="40" cy="290" r="100" fill="#5134c2"/>
     <g transform="rotate(-10 205 170)">
     ${Array.from({ length: 14 }, (_, i) => `<circle cx="${188 + (i * 23) % 50}" cy="${58 - (i * 17) % 56}" r="${2 + i % 4}" fill="#d8f6ff" opacity="${.4 + (i % 3) * .2}"/>`).join('')}
-    <path d="M182 300C170 272 150 252 149 224C148 198 156 180 168 170L258 120C272 126 276 160 273 198C271 236 264 270 258 300Z" fill="${SKIN_SH}" stroke="${SKIN_LINE}" stroke-width="1.6"/>
+    <g transform="translate(-53.6 89) scale(12.86)">${HOLD_BACK}</g>
     <rect x="165" y="76" width="90" height="196" rx="14" fill="url(#dkCan)"/>
     <path d="M165 226q22.5-14 45 0t45 0v18q-22.5-14-45 0t-45 0z" fill="#fff"/>
     <text x="210" y="112" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="27" fill="#fff">fizz</text>
     <rect x="174" y="90" width="7" height="168" rx="3.5" fill="#fff" opacity=".3"/>
     <rect x="168" y="66" width="84" height="16" rx="7" fill="url(#dkMetal)"/><rect x="198" y="62" width="24" height="6" rx="3" fill="#cfd5e3"/>
     <rect x="170" y="266" width="80" height="10" rx="5" fill="url(#dkMetal)"/>
-    ${[[134, 25, 22, 226], [158, 26, 23, 218], [182, 24, 21, 224], [204, 20, 18, 236]].reverse().map(([y, wb, wt, tip]) => digit(270, y, tip, y + 2, wb, wt)).join('')}
-    ${digit(158, 226, 200, 186, 28, 24)}
-    ${cuff('M170 300L176 284Q216 272 262 282L266 300Z')}
+    <g transform="translate(-53.6 89) scale(12.86)">${HOLD_FRONT}</g>
     </g></svg>`;
 }
 
 function phoneArt(dog) {
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>${HAND_DEFS}
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs>
     <linearGradient id="phBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa6f0"/><stop offset="1" stop-color="#2275c6"/></linearGradient></defs>
     <rect width="400" height="300" fill="url(#phBg)"/><circle cx="70" cy="50" r="100" fill="#fff" opacity=".08"/><circle cx="350" cy="270" r="130" fill="#fff" opacity=".08"/>
     <g transform="rotate(8 200 170)">
-    <path d="M118 320C112 270 114 212 126 172L262 222C282 232 294 262 298 320Z" fill="${SKIN_SH}" stroke="${SKIN_LINE}" stroke-width="1.6"/>
     <rect x="138" y="18" width="124" height="310" rx="24" fill="#14121f"/><rect x="140" y="20" width="120" height="306" rx="22" fill="none" stroke="#3a3550" stroke-width="2"/>
     <rect x="148" y="38" width="104" height="282" rx="14" fill="#fbf9ff"/><rect x="186" y="26" width="28" height="6" rx="3" fill="#2a2640"/>
     <circle cx="160" cy="52" r="6" fill="#ff9ec7"/><rect x="171" y="48" width="44" height="7" rx="3.5" fill="#1a1530"/>
@@ -1599,8 +1585,7 @@ function phoneArt(dog) {
     <rect x="156" y="230" width="88" height="56" rx="8" fill="#ffe4d6"/><rect x="156" y="294" width="70" height="7" rx="3.5" fill="#1a1530"/>
     <circle cx="230" cy="188" r="15" fill="none" stroke="#ff6f61" stroke-width="2" opacity=".45"/>
     <path d="M230 196s-10-6-10-12.5 7-8.5 10-2.5c3-6 10-4 10 2.5S230 196 230 196z" fill="#ff6f61"/>
-    ${[[160, 24, 21, 162], [184, 25, 22, 164], [208, 24, 21, 162], [230, 20, 18, 157]].reverse().map(([y, wb, wt, tip]) => digit(120, y, tip, y - 2, wb, wt)).join('')}
-    ${digit(278, 262, 236, 199, 30, 26)}
+    <g transform="translate(148 180) scale(6)">${HAND_TAP}</g>
     </g></svg>`;
 }
 
